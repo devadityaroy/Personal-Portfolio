@@ -9,6 +9,15 @@ $('h1 span + span').textContent = rest.join(' ')
 document.title = profile.name + ' — ' + profile.role.replace(/\.$/, '')
 for (const key of ['bio', 'statement', 'interests'])
   $('#' + key).textContent = profile[key]
+const phrase = 'the way it feels.'
+if (profile.statement.endsWith(phrase)) {
+  const accent = document.createElement('em')
+  accent.textContent = phrase
+  $('#statement').replaceChildren(
+    profile.statement.slice(0, -phrase.length),
+    accent,
+  )
+}
 $('#copyright').textContent = '© ' + profile.name
 
 // All sound is synthesized locally after an explicit button press.
@@ -52,6 +61,7 @@ function slide(direction = 0) {
   const image = new Image()
   image.src = project.image
   image.alt = project.alt
+  image.dataset.focus = project.focus ?? 0.5
   const old = gallery.lastElementChild
   gallery.append(image)
   if (old) {
@@ -74,7 +84,11 @@ function slide(direction = 0) {
   gallery.setAttribute('aria-label', 'View ' + project.title)
   $('#count').textContent = two(current + 1) + ' / ' + two(projects.length)
   $('#project strong').textContent = project.title
-  $('#project span').textContent = project.category
+  $('#project span').textContent = project.tagline || project.category
+  $('#project u').textContent = project.demo
+    ? 'Play with ' + project.title
+    : 'View project'
+  image.onload = () => gallery.dispatchEvent(new Event('screenchange'))
   if (old && !reduced.matches)
     $('#project').animate(
       [
@@ -145,28 +159,6 @@ $('.close').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
-const reveal = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      if (!reduced.matches)
-        entry.target.animate(
-          [
-            { transform: 'translateY(5vh)', opacity: 0 },
-            { transform: 'translateY(0)', opacity: 1 },
-          ],
-          { duration: 810, easing: 'cubic-bezier(.2,.75,.15,1)' },
-        )
-      reveal.unobserve(entry.target)
-    }
-  },
-  { threshold: 0.14 },
-)
-for (const el of document.querySelectorAll(
-  '.work-head,.work-foot,.about-copy>*,.chapter-copy>*',
-))
-  reveal.observe(el)
-
 const menu = $('#menu')
 function toggleMenu(show) {
   menu.setAttribute('aria-expanded', String(show))
@@ -223,17 +215,11 @@ $('#phone').onclick = () => {
     if (!dialog.open) openDetails()
   }, 640)
 }
-import('./objects.js')
-  .then(({ mountObjects }) => mountObjects(reduced, chime))
-  .catch(() => {
-    $('#flip').hidden = true
-    for (const button of document.querySelectorAll('.object:not(#phone)'))
-      button.disabled = true
-  })
-
 import('./scene.js')
   .then(({ mount }) => mount(reduced, chime))
   .catch((error) => {
-    $('.hint').hidden = true
+    $('.hint').hidden = $('#flip').hidden = true
+    for (const button of document.querySelectorAll('.object:not(#phone)'))
+      button.disabled = true
     console.warn('Using the static computer illustration.', error)
   })

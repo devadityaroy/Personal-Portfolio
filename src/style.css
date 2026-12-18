@@ -19,7 +19,6 @@
   color: var(--ink);
   background: var(--orange);
   letter-spacing: -0.024em;
-  scroll-behavior: smooth;
 }
 * {
   box-sizing: border-box;
@@ -63,9 +62,7 @@ section {
 #top {
   display: flex;
   align-items: center;
-  background:
-    radial-gradient(ellipse at 65% 44%, #ff6927 0%, transparent 65%),
-    var(--orange);
+
   min-height: max(100svh, 48vw);
 }
 header,
@@ -245,9 +242,7 @@ h1 span + span {
   left: 68.8%;
   transform: translate(-50%, -50%);
 }
-canvas,
-.poster,
-.stage:after {
+.poster {
   width: 100%;
   height: 100%;
   position: absolute;
@@ -257,19 +252,6 @@ canvas,
 .poster {
   pointer-events: none;
   transition: opacity 0.2s;
-}
-.stage:has(canvas) .poster {
-  opacity: 0;
-}
-canvas {
-  cursor: grab;
-  touch-action: pan-y;
-  outline-offset: -12px;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-canvas:active {
-  cursor: grabbing;
 }
 .shadow {
   position: absolute;
@@ -323,122 +305,6 @@ canvas:active {
   100% {
     transform: translateY(0);
   }
-}
-#work {
-  background: var(--paper);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 5.5svh;
-  gap: clamp(1.6rem, 4.5svh, 6rem);
-}
-.work-head,
-.work-foot {
-  justify-content: space-between;
-}
-h2 {
-  font-size: 8.4vw;
-}
-#count,
-#project span,
-.controls,
-small {
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  font-size: clamp(0.94rem, 1.75vw, 2.3rem);
-  letter-spacing: -0.05em;
-}
-#count {
-  letter-spacing: 0.015em;
-  padding-top: 1.2em;
-}
-.gallery {
-  width: 100%;
-  height: clamp(27vw, 61svh, 40vw);
-  position: relative;
-  overflow: hidden;
-  background: #110f0f;
-  touch-action: pan-y;
-  cursor: zoom-in;
-}
-.gallery img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: scale 1s var(--ease);
-  pointer-events: none;
-}
-.gallery:hover img {
-  scale: 1.036;
-}
-#project {
-  gap: 2.6vw;
-}
-#project strong {
-  font-size: clamp(2rem, 3.5vw, 6rem);
-  letter-spacing: -0.04em;
-  font-weight: 780;
-}
-#project span {
-  font-size: clamp(0.9rem, 1.55vw, 2rem);
-}
-.controls {
-  gap: 3.45vw;
-  font-size: clamp(1.08rem, 2vw, 3rem);
-}
-.controls button,
-#hello,
-#email {
-  text-decoration: underline;
-  text-decoration-thickness: 0.085em;
-  text-underline-offset: 0.21em;
-  transition: text-underline-offset 0.25s;
-}
-.controls button {
-  padding: 10px 0;
-}
-.controls button:hover,
-#hello:hover,
-#email:hover {
-  text-underline-offset: 0.33em;
-}
-.about-copy {
-  width: 53%;
-  z-index: 1;
-}
-.about-copy h2 {
-  font-size: 10.85vw;
-  white-space: nowrap;
-}
-#statement {
-  font-size: 3.35vw;
-  letter-spacing: -0.024em;
-  line-height: 1.05;
-  font-weight: 665;
-  margin: 0.9em 0 0.6em;
-}
-#interests {
-  font-size: 1.8vw;
-  max-width: 27em;
-  line-height: 1.22;
-  letter-spacing: -0.024em;
-}
-#hello {
-  margin-top: 0.86em;
-  font-size: 4.7vw;
-  font-weight: 770;
-  letter-spacing: -0.04em;
-  text-underline-offset: 0.12em;
-}
-footer {
-  bottom: 5svh;
-  gap: 2.3vw;
-}
-footer span {
-  font-weight: 520;
-  margin-right: auto;
-  font-size: 0.87em;
 }
 dialog {
   border: none;
@@ -552,55 +418,6 @@ small {
     bottom: 2.45svh;
     font-size: clamp(0.81rem, 2.8vw, 1.1rem);
   }
-  #work {
-    min-height: 90svh;
-    gap: 3.5svh;
-  }
-  .work-head {
-    align-items: baseline;
-  }
-  #work h2 {
-    font-size: 11vw;
-  }
-  #count {
-    font-size: 3.35vw;
-  }
-  .gallery {
-    height: 54svh;
-  }
-  .gallery img {
-    object-position: 33% center;
-  }
-  .work-foot {
-    align-items: start;
-  }
-  #project {
-    flex-direction: column;
-    align-items: start;
-    gap: 4px;
-  }
-  .controls {
-    gap: 5vw;
-  }
-  .about-copy {
-    width: 100%;
-  }
-  .about-copy h2 {
-    font-size: 17vw;
-  }
-  #statement {
-    font-size: 6.45vw;
-  }
-  #interests {
-    font-size: clamp(1rem, 4.3vw, 1.65rem);
-  }
-  #hello {
-    font-size: 9vw;
-  }
-  footer {
-    bottom: 4svh;
-    gap: 4vw;
-  }
 }
 @media (max-height: 515px) and (orientation: landscape) {
   #top {
@@ -635,55 +452,6 @@ small {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .gallery {
-      animation: unfold both linear;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-    @keyframes unfold {
-      from {
-        clip-path: inset(0 13% 0 13%);
-        transform: perspective(1500px) rotateX(14deg) translateY(4%);
-      }
-      to {
-        clip-path: inset(0);
-        transform: perspective(1500px) rotateX(0) translateY(0);
-      }
-    }
-    .intro {
-      animation: leave both linear;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-    @keyframes leave {
-      to {
-        opacity: 0;
-        transform: translateY(-3vh);
-      }
-    }
-  }
-}
-@media (max-width: 360px) {
-  nav {
-    gap: 3.5vw;
-  }
-  .base {
-    font-size: 0.78rem;
-  }
-  .controls {
-    font-size: 1rem;
-  }
-}
-@media (min-aspect-ratio: 1.001) and (max-width: 900px) {
-  .intro p {
-    font-size: clamp(1rem, 2.22vw, 1.22rem);
-  }
-  .intro {
-    padding-bottom: 6svh;
-  }
-}
 @media (max-height: 670px) and (orientation: portrait) {
   #top {
     padding-top: 5.5rem;
@@ -708,119 +476,6 @@ small {
 }
 #menu {
   display: none;
-}
-.chapter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: max(6vw, 8svh);
-  background: var(--paper);
-  min-height: 100svh;
-}
-.chapter-copy,
-.about-copy {
-  width: 50%;
-  position: relative;
-  z-index: 1;
-}
-.chapter h2 {
-  font-size: 9.9vw;
-  margin-bottom: 4.5vw;
-}
-#statement {
-  font-size: 4.2vw;
-  line-height: 1;
-  font-weight: 740;
-  letter-spacing: -0.04em;
-}
-#interests,
-#flip,
-#studies p,
-#studies small,
-#roles small {
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-}
-#interests {
-  font-size: clamp(1rem, 1.85vw, 2.5rem);
-  line-height: 1.28;
-}
-#flip {
-  margin-top: 1.65em;
-  font-size: clamp(1.15rem, 2.1vw, 3rem);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-#flip:hover {
-  text-decoration-style: wavy;
-}
-.object {
-  position: absolute;
-  aspect-ratio: 1;
-  width: min(49vw, 95svh);
-  left: 24%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  isolation: isolate;
-  touch-action: pan-y;
-}
-.object .shadow {
-  left: 10%;
-  width: 80%;
-  bottom: 3%;
-  transform: none;
-  background: radial-gradient(ellipse, #321f1459, transparent 70%);
-  filter: blur(0.7vw);
-}
-.object .poster {
-  padding: 5%;
-  transition: opacity 0.2s;
-}
-.object canvas {
-  pointer-events: none;
-}
-.object:has(canvas) img {
-  opacity: 0;
-}
-#experience {
-  background: #151412;
-  color: #f9f4ea;
-  min-height: max(100svh, 58vw);
-}
-#experience .chapter-copy {
-  width: 58%;
-}
-#experience-title {
-  font-size: 10.3vw;
-  margin-bottom: 5.3vw;
-}
-#switch {
-  left: 77%;
-  width: min(59vw, 105svh);
-}
-#switch .shadow {
-  background: radial-gradient(ellipse, #000, transparent 68%);
-  width: 55%;
-  left: 23%;
-}
-.chapter article {
-  border-top: 1.5px solid currentColor;
-}
-.chapter h3 {
-  margin: 0;
-  font-weight: 740;
-  font-size: clamp(1.6rem, 3.84vw, 6.5rem);
-  letter-spacing: -0.043em;
-  line-height: 1;
-}
-#roles button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: 0.56em 0;
-  text-align: left;
-  gap: 1em;
 }
 #roles button:after {
   content: '+';
@@ -847,95 +502,6 @@ small {
 }
 #roles article > div > div {
   overflow: hidden;
-}
-#roles p {
-  font-size: clamp(1rem, 1.9vw, 2.9rem);
-  line-height: 1.22;
-  max-width: 28em;
-}
-#roles small,
-#studies small,
-#studies p {
-  font-size: clamp(0.94rem, 1.48vw, 2.4rem);
-  display: block;
-  letter-spacing: -0.035em;
-  line-height: 1.3;
-}
-#roles small {
-  margin: 1.2em 0 2em;
-  color: #dbd6ce;
-}
-#education {
-  justify-content: flex-end;
-}
-#education h2 {
-  font-size: 10vw;
-  margin-bottom: 3.5vw;
-}
-#studies small {
-  margin: 1.4em 0 0.62em;
-  font-weight: 600;
-}
-#studies h3 {
-  font-size: 4.45vw;
-}
-#studies p {
-  margin: 1em 0 1.8em;
-}
-#books {
-  width: min(53vw, 96svh);
-}
-#work {
-  padding-block: 6vw 7vw;
-  position: relative;
-  min-height: 100svh;
-}
-#work:before {
-  content: '';
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  top: 0;
-  border-top: 1.5px solid;
-}
-#work h2 {
-  font-size: 10.5vw;
-}
-#contact {
-  background: var(--orange);
-  min-height: max(100svh, 57vw);
-  align-items: flex-start;
-  padding-top: max(8vw, 15svh);
-}
-#contact h2 {
-  font-size: 13.65vw;
-  white-space: nowrap;
-  margin-bottom: 0;
-}
-#hello {
-  font-size: 6.75vw;
-  margin-top: 0.52em;
-}
-#phone {
-  left: 68%;
-  width: min(78vw, 127svh);
-  top: 46%;
-}
-#phone .shadow {
-  width: 60%;
-  left: 9%;
-  bottom: 15%;
-  transform: rotate(-9deg);
-  background: radial-gradient(ellipse, #6c2103ae, transparent 68%);
-}
-#contact .chapter-copy {
-  pointer-events: none;
-}
-#hello {
-  pointer-events: auto;
-}
-#hint-text {
-  display: inline-block;
 }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
   #links {
@@ -966,106 +532,6 @@ small {
   }
   nav {
     gap: 6vw;
-  }
-}
-@media (max-aspect-ratio: 1/1) {
-  .chapter,
-  #experience,
-  #contact {
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 8svh;
-    gap: 3svh;
-    min-height: 100svh;
-  }
-  .chapter-copy,
-  .about-copy,
-  #experience .chapter-copy {
-    width: 100%;
-  }
-  .chapter h2,
-  #experience h2,
-  #education h2,
-  #work h2 {
-    font-size: 16.5vw;
-    margin-bottom: 7vw;
-  }
-  #statement {
-    font-size: 7.3vw;
-    margin-top: 0;
-  }
-  #interests {
-    font-size: max(1rem, 4.3vw);
-  }
-  .chapter .object,
-  #books,
-  #switch,
-  #phone {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    flex: none;
-    align-self: center;
-    width: min(92vw, 47svh);
-    order: -1;
-  }
-  #switch {
-    width: min(100vw, 49svh);
-  }
-  #experience {
-    gap: 2svh;
-  }
-  #experience h2 {
-    font-size: 15.4vw;
-  }
-  #roles h3,
-  #studies h3 {
-    font-size: 6.9vw;
-  }
-  #roles button {
-    padding: 0.81em 0;
-  }
-  #roles small,
-  #studies p,
-  #studies small {
-    font-size: clamp(0.9375rem, 3.8vw, 1.3rem);
-  }
-  #roles p {
-    font-size: clamp(1.1rem, 4.6vw, 1.8rem);
-  }
-  #work {
-    min-height: 95svh;
-    padding-block: 7svh;
-  }
-  #work h2 {
-    margin-bottom: 0;
-  }
-  #contact {
-    padding-bottom: 16svh;
-    gap: 0;
-  }
-  #contact h2 {
-    font-size: 20vw;
-  }
-  #phone {
-    width: min(114vw, 54svh);
-    margin-bottom: -3svh;
-  }
-  #hello {
-    font-size: 10vw;
-  }
-  footer span {
-    font-size: 0.8em;
-  }
-  .hint,
-  .explore {
-    gap: 0.48em;
-  }
-}
-@media (max-width: 370px) {
-  .base {
-    font-size: 0.73rem;
   }
 }
 .pixel-heart {
@@ -1100,11 +566,6 @@ small {
     14% 50%,
     0 50%
   );
-}
-@media (min-aspect-ratio: 1.001) {
-  #about {
-    justify-content: flex-end;
-  }
 }
 .demo {
   margin-top: 1.4rem;
@@ -1175,24 +636,544 @@ dialog:has(.demo:not([hidden])) #cover {
 dialog:has(.demo:not([hidden])) .detail {
   padding: clamp(1.6rem, 3vw, 3rem);
 }
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2')
+    format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')
+    format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --serif: italic 400 1em/0.98 'Instrument Serif', Georgia, serif;
+  --read: clamp(1.1rem, min(1.86vw, 3.2svh), 2.5rem);
+  font-family: 'DM Sans', Arial, sans-serif;
+  scroll-behavior: auto;
+  font-weight: 460;
+}
+h1,
+h2,
+.mark {
+  font-family: Inter, sans-serif;
+}
+header {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+}
+header a,
+header button,
+#links {
+  pointer-events: auto;
+}
+header,
+footer,
+.base {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+header .mark {
+  transform-origin: 0 0;
+}
+nav a[aria-current]:after {
+  transform: scaleX(1);
+}
+#top {
+  background: none;
+}
+main {
+  position: relative;
+  z-index: 2;
+}
+.light,
+canvas.world,
+.ground {
+  position: fixed;
+  pointer-events: none;
+}
+.light {
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at var(--x, 65%) 44%,
+      var(--halo, #ff6927),
+      transparent 65%
+    ),
+    var(--color, #ff5d1c);
+}
+.ground {
+  left: 0;
+  top: 0;
+  background: radial-gradient(ellipse, #531600bd, transparent 70%);
+  will-change: transform;
+}
+canvas.world {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.live .shadow,
+.live .poster,
+.live .gallery img {
+  opacity: 0;
+}
+#hero-stage {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  outline-offset: -3vw;
+}
+#hero-stage:active {
+  cursor: grabbing;
+}
+.intro p {
+  font-weight: 520;
+  letter-spacing: -0.032em;
+  line-height: 1.2;
+}
+.chapter,
+#work {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: max(119svh, 58vw);
+  overflow: visible;
+  scroll-margin: 0;
+}
+#about,
+#education {
+  justify-content: flex-end;
+}
+.chapter-copy,
+.about-copy {
+  width: 43%;
+  position: relative;
+  z-index: 1;
+}
+#experience .chapter-copy {
+  width: 48%;
+}
+#work .chapter-copy {
+  width: 38%;
+}
+.chapter h2,
+#work h2 {
+  font-size: min(8.65vw, 14svh);
+  margin-bottom: min(3.6vw, 6svh);
+}
+#about-title {
+  font:
+    650 var(--ui)/1.2 'DM Sans',
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.25em;
+}
+#statement {
+  font-size: min(5.17vw, 8.3svh);
+  line-height: 0.99;
+  font-weight: 730;
+  letter-spacing: -0.058em;
+}
+#statement em,
+#hello,
+#project strong,
+#studies h3,
+#roles button[aria-expanded='true'] {
+  font: var(--serif);
+  letter-spacing: -0.034em;
+}
+#statement em {
+  display: block;
+  font-size: 1.29em;
+  margin-left: -0.02em;
+}
+#interests,
+#studies p,
+#roles p,
+#project span {
+  font-size: var(--read);
+  letter-spacing: -0.026em;
+  line-height: 1.27;
+  max-width: 22em;
+  text-wrap: pretty;
+}
+#interests {
+  margin: 1.4em 0 1em;
+}
+#flip,
+#project u,
+#hello {
+  font-weight: 650;
+  letter-spacing: -0.036em;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.07em;
+  transition: text-underline-offset 0.3s var(--ease);
+}
+#flip,
+#project u {
+  font-size: var(--read);
+  padding-block: 0.35em;
+}
+#flip:hover,
+#project:hover u,
+#hello:hover {
+  text-underline-offset: 0.29em;
+}
+.object,
+.gallery {
+  position: absolute;
+  left: 26.8%;
+  top: 50%;
+  width: min(52vw, 88svh);
+  height: min(51vw, 86svh);
+  transform: translate(-50%, -50%);
+  touch-action: pan-y;
+  outline-offset: -0.4rem;
+}
+#switch,
+.gallery,
+#phone {
+  left: 73%;
+}
+.gallery {
+  left: 68%;
+  width: min(57vw, 92svh);
+}
+.gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#experience {
+  color: #fff2dc;
+}
+#experience-title {
+  font-size: min(8.4vw, 14svh);
+  margin-bottom: min(2vw, 3svh);
+}
+#roles {
+  width: 94%;
+  min-height: min(26vw, 48svh);
+}
+h3 {
+  margin: 0;
+  font-weight: inherit;
+}
+#roles article + article {
+  border-top: 1px solid #ffebcd70;
+}
+#roles button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  font-size: min(2.4vw, 4svh);
+  letter-spacing: -0.04em;
+  padding: 0.59em 0;
+  transition: color 0.24s;
+}
+#roles button[aria-expanded='true'] {
+  font-size: min(4.55vw, 7.3svh);
+  padding: 0.24em 0 0.35em;
+}
+#roles button:after {
+  font:
+    400 min(2.35vw, 4svh)/1 'DM Sans',
+    sans-serif;
+}
+#roles small,
+#studies small {
+  font-size: clamp(0.86rem, 1.16vw, 1.5rem);
+  display: block;
+  font-weight: 570;
+  opacity: 0.78;
+  letter-spacing: -0.02em;
+}
+#roles small {
+  margin: 0.95em 0 1.5em;
+}
+#studies h3 {
+  font-size: min(5vw, 8.5svh);
+  margin: 0.1em 0 0.26em;
+}
+#studies article + article {
+  margin-top: min(3.1vw, 5svh);
+}
+#project {
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+  flex-direction: column;
+}
+#project strong {
+  font-size: min(10.4vw, 16svh);
+  margin: 0 0 0.15em -0.02em;
+}
+#project span {
+  max-width: 14em;
+  margin-bottom: 0.65em;
+}
+.controls {
+  margin-top: min(4.4vw, 6svh);
+  gap: 1.6em;
+  font-size: var(--ui);
+  font-weight: 650;
+}
+.controls button {
+  padding: 0.55em 0;
+  transition: transform 0.24s;
+}
+#prev:hover {
+  transform: translateX(-4px);
+}
+#next:hover {
+  transform: translateX(4px);
+}
+#count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+#contact {
+  min-height: max(100svh, 49vw);
+}
+#contact-title {
+  white-space: nowrap;
+  font-size: min(10vw, 17svh);
+  margin-bottom: 0;
+}
+#hello {
+  font: var(--serif);
+  font-size: min(11.5vw, 18svh);
+  white-space: nowrap;
+  text-decoration-thickness: 0.038em;
+  text-underline-offset: 0.1em;
+}
+footer {
+  bottom: 4svh;
+}
+body:not(.live) #experience {
+  background: #21110c;
+}
+body:not(.live) #education {
+  background: #a5d5f2;
+}
+body:not(.live) #about,
+body:not(.live) #work {
+  background: #ffdbb8;
+}
 @media (max-aspect-ratio: 1/1) {
+  :root {
+    --read: clamp(1rem, min(4.7vw, 2.4svh), 1.63rem);
+  }
+  header {
+    top: 2.5svh;
+  }
+  .chapter,
+  #work,
+  #contact {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1svh;
+    min-height: 108svh;
+    padding-block: 10svh 8svh;
+  }
+  #about,
+  #education {
+    justify-content: center;
+  }
+  #contact {
+    min-height: 100svh;
+    padding-bottom: 12svh;
+  }
+  .chapter-copy,
+  .about-copy,
+  #experience .chapter-copy,
+  #work .chapter-copy {
+    width: 100%;
+  }
+  .object,
+  .gallery,
+  #switch,
   #phone {
-    width: min(103vw, 51svh);
-    left: 5vw;
+    order: -1;
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(100vw, 50svh);
+    height: min(93vw, 44svh);
+    flex: none;
   }
-  .gallery img {
-    object-position: 12% center;
+  #switch {
+    height: min(88vw, 39svh);
   }
-  .gallery img[src*='luma'] {
-    object-position: 50% center;
+  #about-title {
+    font-size: var(--ui);
+    margin-bottom: 0.75em;
+  }
+  #statement {
+    font-size: min(10.1vw, 5.25svh);
+    max-width: 9.1em;
+  }
+  #interests {
+    margin: 0.9em 0 0.5em;
+  }
+  .chapter h2:not(#about-title),
+  #work h2 {
+    font-size: min(16vw, 8.9svh);
+    margin-bottom: 2.3svh;
+  }
+  #roles {
+    width: 100%;
+    min-height: 31svh;
+  }
+  #roles button {
+    font-size: min(6vw, 3.25svh);
+  }
+  #roles button[aria-expanded='true'],
+  #studies h3 {
+    font-size: min(9.5vw, 5svh);
+  }
+  #roles button:after {
+    font-size: 1.5rem;
+  }
+  #roles small {
+    margin: 0.6em 0 1em;
+  }
+  #studies article + article {
+    margin-top: 1.8svh;
+  }
+  #project strong {
+    font-size: min(18vw, 9.5svh);
+  }
+  #project span {
+    max-width: 18em;
+  }
+  .controls {
+    margin-top: 1.6svh;
+    font-size: 1.06rem;
+    justify-content: space-between;
+  }
+  #contact h2#contact-title {
+    font-size: 18vw;
+    margin-bottom: 0.4rem;
+  }
+  #hello {
+    font-size: 21vw;
+  }
+  footer {
+    bottom: 2svh;
+  }
+  .base {
+    letter-spacing: -0.04em;
   }
 }
-@media (min-aspect-ratio: 1.001) {
-  #work {
-    padding-block: 4.7svh;
-    gap: 3.7svh;
+@media (max-width: 370px) {
+  .base {
+    font-size: 0.73rem;
   }
-  .gallery {
-    height: clamp(22vw, calc(82svh - 14vw), 38vw);
+}
+
+@media (min-aspect-ratio: 1.001) and (min-width: 701px) {
+  .folded .mark {
+    scale: 0.78;
+  }
+  .folded nav {
+    gap: 1.7em;
+  }
+  .folded #menu {
+    display: block;
+    padding: 10px 0;
+  }
+  .folded #links {
+    display: none;
+  }
+  .folded #menu[aria-expanded='true'] + #links {
+    position: absolute;
+    top: calc(100% + 0.4em);
+    right: 0;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.15em;
+    width: clamp(17rem, 23vw, 32rem);
+    padding: 1em;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 1.35em;
+    animation: enter 0.32s var(--ease);
+  }
+  .folded #sound {
+    min-width: 0;
+  }
+  .folded #sound span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+}
+header .mark {
+  transition:
+    scale 0.45s var(--ease),
+    transform 0.35s var(--ease);
+}
+header.zoom {
+  color: white !important;
+  mix-blend-mode: difference;
+}
+header.zoom:has([aria-expanded='true']) {
+  mix-blend-mode: normal;
+}
+#hint-text {
+  display: inline-block;
+}
+@media (max-aspect-ratio: 1/1) {
+  #work,
+  #education {
+    gap: 2.5svh;
+  }
+}
+
+@media (min-aspect-ratio: 1.001) {
+  body {
+    overflow-x: clip;
+  }
+  #contact {
+    overflow: clip;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live main section {
+    overflow: clip;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  #top {
+    min-height: 100svh;
+  }
+  #hero-stage {
+    width: 96svh;
+  }
+  h1 {
+    font-size: min(9.6vw, 20svh);
+  }
+  .intro p {
+    font-size: min(2.1vw, 4.35svh);
+  }
+  .mark {
+    font-size: min(5vw, 10svh);
   }
 }

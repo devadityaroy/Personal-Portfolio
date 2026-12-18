@@ -141,7 +141,7 @@ function disk(root) {
       body.rotation.set(
         -0.12 + y * 0.13,
         0.28 + angle + x * 0.18 + scroll * 0.96,
-        0.19 + Math.sin(t * 0.85) * 0.04,
+        -0.28 + Math.sin(t * 0.85) * 0.04,
         'ZXY',
       )
       body.position.y = 0.17 + Math.sin(t * 1.45) * 0.089
@@ -172,7 +172,7 @@ function keySwitch(root) {
   cap.add(shape)
   box(cap, plastic(0xbe3006), 2.53, 0.08, 2.53, 0.039, 0, -0.454, 0)
   const mark = texture(512, 512, (c) => {
-    c.fillStyle = '#121212'
+    c.fillStyle = '#fff5dc'
     c.textAlign = 'center'
     c.font = '900 192px Arial'
     c.fillText('</>', 256, 318)
@@ -200,15 +200,15 @@ function keySwitch(root) {
     const a = (i / 352) * tau * 6.5
     coil.push(new T.Vector3(Math.cos(a) * 0.464, i / 352, Math.sin(a) * 0.464))
   }
-  const spring = wire(sw, coil, plastic(0x8c837e, 0.19), 0.038, 440)
-  box(base, black, 2.32, 0.38, 2.29, 0.12, 0, -0.41, 0)
+  const spring = wire(sw, coil, plastic(0xe29149, 0.13), 0.05, 440)
+  box(base, ivory, 2.32, 0.38, 2.29, 0.12, 0, -0.41, 0)
   box(base, dark, 1.97, 0.19, 1.95, 0.08, 0, -0.15, 0)
   for (const s of [-1, 1]) {
-    box(base, black, 2.3, 0.73, 0.197, 0.058, 0, -0.012, s * 1.047)
-    box(base, black, 0.21, 0.73, 2.12, 0.059, s * 1.05, -0.012, 0)
-    box(base, black, 2.56, 0.19, 0.24, 0.05, 0, 0.23, s * 1.138)
-    box(base, black, 0.24, 0.19, 2.42, 0.05, s * 1.138, 0.23, 0)
-    box(base, black, 0.41, 0.48, 0.25, 0.048, 0, -0.18, s * 1.139)
+    box(base, ivory, 2.3, 0.73, 0.197, 0.058, 0, -0.012, s * 1.047)
+    box(base, ivory, 0.21, 0.73, 2.12, 0.059, s * 1.05, -0.012, 0)
+    box(base, ivory, 2.56, 0.19, 0.24, 0.05, 0, 0.23, s * 1.138)
+    box(base, ivory, 0.24, 0.19, 2.42, 0.05, s * 1.138, 0.23, 0)
+    box(base, ivory, 0.41, 0.48, 0.25, 0.048, 0, -0.18, s * 1.139)
     box(base, copper, 0.145, 0.83, 0.145, 0.026, s * 0.59, -0.96, 0.51)
     box(base, copper, 0.135, 0.79, 0.54, 0.045, s * 0.684, 0.188, 0)
     box(base, copper, 0.28, 0.12, 0.54, 0.04, s * 0.6, 0.568, 0)
@@ -256,14 +256,14 @@ function books(root) {
   const covers = ['Type & Form', 'Algorithms', 'Computer Science'].map(
     (title, i) => {
       const book = group(stack),
-        cloth = plastic([0x1544e2, 0x252327, 0xff5309][i], 0.62)
+        cloth = plastic([0x387ec5, 0xffdfb0, 0xff5309][i], 0.62)
       box(book, sheets, 4.05, 0.849, 3.13, 0.065, 0.055, 0, 0)
       for (const y of [-0.444, 0.444])
         box(book, cloth, 4.27, 0.091, 3.32, 0.044, 0, y, 0)
       box(book, cloth, 4.27, 0.977, 0.292, 0.144, 0, 0, 1.544)
       const spine = texture(1024, 200, (c) => {
         c.textAlign = 'center'
-        c.fillStyle = i === 2 ? '#211912' : '#fff5e3'
+        c.fillStyle = i > 0 ? '#211912' : '#fff5e3'
         c.font = '900 ' + (i === 2 ? 107 : 132) + 'px Arial'
         c.letterSpacing = '-4px'
         c.fillText(title, 512, 141)
@@ -271,7 +271,7 @@ function books(root) {
       decal(book, 3.92, 0.769, spine, 0, 0, 1.694)
       const cover = texture(1024, 768, (c) => {
         c.textAlign = 'center'
-        c.fillStyle = i === 2 ? '#1a1412' : '#fff5e3'
+        c.fillStyle = i > 0 ? '#1a1412' : '#fff5e3'
         c.font = '900 556px Arial'
         c.letterSpacing = '-46px'
         c.fillText(['{ }', '01', 'Aa'][i], 480, 565)
@@ -283,14 +283,17 @@ function books(root) {
   let fan = 0,
     amount = 0
   return {
+    get lift() {
+      return amount
+    },
     act() {
       fan = 1 - fan
     },
     draw({ t, dt, x, y, scroll, motion }) {
       amount = motion ? T.MathUtils.damp(amount, fan, 5, dt) : fan
       stack.rotation.set(
-        0.53 + y * 0.15,
-        -0.617 + 0.22 * x - 0.45 * scroll,
+        0.31 + y * 0.075,
+        -0.445 + 0.15 * x - 0.45 * scroll,
         -0.067,
         'ZXY',
       )
@@ -381,18 +384,18 @@ function phone(root) {
       }
     }
   }
-  receiver.rotation.set(0.93, 0.028, 0.684, 'ZXY')
-  receiver.position.set(-0.44, -0.397, 0)
+  receiver.rotation.set(0.96, 0.028, -1.93, 'ZXY')
+  receiver.position.set(0, -0.05, 0)
   const start = receiver.localToWorld(new T.Vector3(2.88, 0.5, 0))
   const path = new T.CatmullRomCurve3([
     start,
-    start.clone().add(new T.Vector3(0.63, -0.15, -0.25)),
-    new T.Vector3(2.94, 0.78, -0.71),
-    new T.Vector3(2.71, -0.81, -0.66),
-    new T.Vector3(1.81, -1.36, -0.15),
-    new T.Vector3(1.46, -0.57, 0.11),
-    new T.Vector3(2.52, -0.45, 0.212),
-    new T.Vector3(3.83, -1.55, 0.26),
+    start.clone().add(new T.Vector3(0.06, -0.7, 0)),
+    new T.Vector3(0.24, -3.8, 0.2),
+    new T.Vector3(2.48, -3.45, -0.7),
+    new T.Vector3(2.69, -1.9, -1.45),
+    new T.Vector3(2.16, -0.94, -1.93),
+    new T.Vector3(0.8, -0.63, -2.15),
+    new T.Vector3(-1.66, 0.42, -7.8),
   ])
   const points = [],
     frames = path.computeFrenetFrames(920, false)
@@ -428,121 +431,4 @@ function phone(root) {
   }
 }
 
-// Keep a single GPU context for the four exhibits. Only draw visible canvases.
-export function mountObjects(reduced, chime) {
-  const renderer = new T.WebGLRenderer({
-    alpha: true,
-    antialias: true,
-    powerPreference: 'low-power',
-  })
-  const camera = new T.PerspectiveCamera(25, 1, 0.1, 60)
-  camera.position.z = 17.85
-  const scene = new T.Scene()
-  scene.add(new T.HemisphereLight(0xfff9ef, 0xe48251, 1.76))
-  for (const [x, y, z, color, power] of [
-    [-4, 6, 5, 0xfffaf2, 2.02],
-    [4, 5, -4, 0xffefe0, 3.2],
-    [5, 0, 2, 0xffca98, 0.68],
-  ]) {
-    const lamp = new T.DirectionalLight(color, power)
-    lamp.position.set(x, y, z)
-    scene.add(lamp)
-  }
-  const entries = []
-  let raf,
-    previous = 0,
-    px = 0,
-    py = 0,
-    x = 0,
-    y = 0
-  function wake() {
-    if (!raf && !document.hidden) raf = requestAnimationFrame(frame)
-  }
-  function resize() {
-    const side = Math.round(
-      Math.min(
-        1350,
-        innerWidth * devicePixelRatio * 0.86,
-        innerHeight * devicePixelRatio * 1.15,
-      ),
-    )
-    renderer.setSize(side, side, false)
-    for (const item of entries) item.canvas.width = item.canvas.height = side
-    wake()
-  }
-  for (const [name, build] of Object.entries({
-    disk,
-    switch: keySwitch,
-    books,
-    phone,
-  })) {
-    const el = document.getElementById(name)
-    const canvas = document.createElement('canvas')
-    const item = {
-      el,
-      canvas,
-      build,
-      ctx: canvas.getContext('2d'),
-      root: new T.Group(),
-      visible: false,
-    }
-    entries.push(item)
-    el.addEventListener('click', () => {
-      item.object?.act()
-      if (name !== 'phone')
-        chime(
-          { disk: [349, 523], switch: [155, 247], books: [392, 494, 587] }[
-            name
-          ],
-          0.2,
-        )
-      wake()
-    })
-  }
-  const observer = new IntersectionObserver((records) => {
-    for (const record of records) {
-      const entry = entries.find((i) => i.el === record.target)
-      entry.visible = record.isIntersecting
-    }
-    wake()
-  })
-  entries.forEach((item) => observer.observe(item.el))
-  function frame(now) {
-    raf = null
-    const motion = !reduced.matches,
-      dt = Math.min(0.06, (now - previous) / 1000),
-      t = motion ? now / 1000 : 0
-    previous = now
-    x = motion ? T.MathUtils.damp(x, px, 5, dt) : 0
-    y = motion ? T.MathUtils.damp(y, py, 5, dt) : 0
-    for (const item of entries) {
-      if (!item.visible) continue
-      const { root, el, canvas, ctx } = item
-      if (!item.object) item.object = item.build(root)
-      const rect = el.getBoundingClientRect()
-      const scroll = motion
-        ? (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight
-        : 0
-      item.object.draw({ t, dt, x, y, scroll, motion })
-      scene.add(root)
-      renderer.render(scene, camera)
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      ctx.drawImage(renderer.domElement, 0, 0)
-      if (!canvas.parentNode) el.append(canvas)
-      scene.remove(root)
-      if (motion) wake()
-    }
-  }
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      px = (2 * e.clientX) / innerWidth - 1
-      py = (2 * e.clientY) / innerHeight - 1
-    },
-    { passive: true },
-  )
-  window.addEventListener('resize', resize)
-  document.addEventListener('visibilitychange', wake)
-  reduced.addEventListener('change', wake)
-  resize()
-}
+export { disk, keySwitch, books, phone }

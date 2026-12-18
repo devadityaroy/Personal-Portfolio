@@ -1,3 +1,5 @@
+import { timeline, ease } from './timeline.js'
+import { studio } from './studio.js'
 import * as T from 'three'
 import { makeComputer } from './model.js'
 
@@ -9,7 +11,10 @@ export function mount(reduced, chime) {
     antialias: true,
     powerPreference: 'low-power',
   })
-  const canvas = renderer.domElement
+  const screen = renderer.domElement
+  screen.className = 'world'
+  screen.setAttribute('aria-hidden', 'true')
+  const canvas = hero
   canvas.tabIndex = 0
   canvas.setAttribute('role', 'button')
   canvas.setAttribute(
@@ -19,8 +24,9 @@ export function mount(reduced, chime) {
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(25, 1, 0.1, 60)
   camera.position.z = 17.85
-  const { root, monitor, paint, keys } = makeComputer()
-  scene.add(root)
+  const buddy = makeComputer()
+  const { root, keys } = buddy
+  const direct = studio(scene, buddy, chime, wake, camera)
   scene.add(new T.HemisphereLight(0xfff7ec, 0xff661c, 1.33))
   function light(color, intensity, x, y, z) {
     const source = new T.DirectionalLight(color, intensity)
@@ -50,11 +56,25 @@ export function mount(reduced, chime) {
   const clamp = T.MathUtils.clamp
   function onResize() {
     if (!stage) return
-    const size = stage.offsetWidth
-    renderer.setPixelRatio(Math.min(2, devicePixelRatio, 1700 / size))
-    renderer.setSize(size, size, false)
+    const w = document.documentElement.clientWidth,
+      h = innerHeight
+    renderer.setPixelRatio(
+      Math.min(2, devicePixelRatio, Math.sqrt(2900000 / (w * h))),
+    )
+    renderer.setSize(w, h, false)
+    camera.aspect = w / h
+    camera.updateProjectionMatrix()
     wake()
   }
+  // Slow idle animation while keeping the input and scrolling loop responsive.
+  let activeUntil = performance.now() + 2200,
+    lastDraw = -Infinity
+  function activate() {
+    activeUntil = performance.now() + 1250
+    wake()
+  }
+  for (const ev of ['pointermove', 'pointerdown', 'keydown', 'click', 'scroll'])
+    window.addEventListener(ev, activate, { passive: true })
   function wake() {
     if (!nextFrame && !document.hidden) nextFrame = requestAnimationFrame(frame)
   }
@@ -116,6 +136,39 @@ export function mount(reduced, chime) {
     lastPet = timer
     feel('love', 2.15)
   }
+  // The same character can still be stroked on the disk and book poses.
+  for (const [id, xPos, yPos] of [
+    ['disk', 0.3, 0.35],
+    ['books', 0.48, 0.28],
+  ]) {
+    let previous,
+      distance = 0
+    const el = document.getElementById(id)
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return
+      const b = el.getBoundingClientRect()
+      const x = (e.clientX - b.left) / b.width,
+        y = (e.clientY - b.top) / b.height
+      if (Math.hypot(x - xPos, y - yPos) > 0.205) {
+        previous = null
+        distance = 0
+        return
+      }
+      if (previous && timer - previous.time < 0.22)
+        distance += Math.abs(previous.x - x)
+      previous = { time: timer, x }
+      if (distance > 0.18) {
+        feel('love', 1.75)
+        distance = 0
+      }
+    })
+  }
+  document
+    .getElementById('disk')
+    .addEventListener('click', () => feel('wink', 0.87))
+  document
+    .getElementById('books')
+    .addEventListener('click', () => feel('happy', 0.79))
   function respond() {
     const choices = ['heart', 'happy', 'wink', 'surprise']
     feel(
@@ -236,8 +289,7 @@ export function mount(reduced, chime) {
       document.querySelector('dialog[open]')
     )
       return
-    if (hero.getBoundingClientRect().bottom < innerHeight * 0.35)
-      return
+    if (hero.getBoundingClientRect().bottom < innerHeight * 0.35) return
     if (e.target === canvas && e.key.toLowerCase() === 'p') {
       pet()
       return
@@ -247,7 +299,7 @@ export function mount(reduced, chime) {
   })
   const ray = new T.Raycaster()
   function hit(e) {
-    const rect = canvas.getBoundingClientRect()
+    const rect = screen.getBoundingClientRect()
     const cursor = new T.Vector2(
       (2 * (e.clientX - rect.left)) / rect.width - 1,
       1 - (2 * (e.clientY - rect.top)) / rect.height,
@@ -274,34 +326,29 @@ export function mount(reduced, chime) {
     lastDrag = timer
     wake()
   }
-  stage.append(canvas)
+  document.body.prepend(screen)
+  const tick = timeline(reduced, wake)
   onResize()
-  const resize = new ResizeObserver(onResize)
-  resize.observe(hero)
-
-  for (const ev of ['scroll', 'resize', 'pageshow', 'visibilitychange'])
+  window.addEventListener('resize', onResize)
+  for (const ev of ['scroll', 'pageshow', 'visibilitychange'])
     window.addEventListener(ev, wake, { passive: true })
-  reduced.addEventListener('change', wake)
-  canvas.addEventListener('webglcontextlost', () => {
-    canvas.style.visibility = 'hidden'
-    stage.querySelector('img').style.opacity = 1
-  })
-  canvas.addEventListener('webglcontextrestored', () => {
-    canvas.style.visibility = ''
-    stage.querySelector('img').style.opacity = ''
-    wake()
-  })
-
-  function frame() {
+  document.addEventListener('visibilitychange', wake)
+  screen.addEventListener('webglcontextlost', () =>
+    document.body.classList.remove('live'),
+  )
+  screen.addEventListener('webglcontextrestored', wake)
+  function frame(now) {
     nextFrame = null
-    const dt = Math.min(0.05, clock.getDelta())
-    timer += dt
-    const a = hero.getBoundingClientRect(),
-      motion = !reduced.matches
-    if (a.bottom < 0 || a.top > innerHeight) {
-      lastInput = timer
+    const shot = tick(now)
+    if (now > activeUntil && now - lastDraw < 32 && !reduced.matches) {
+      wake()
       return
     }
+    lastDraw = now
+    const dt = Math.min(0.05, clock.getDelta())
+    timer += dt
+    const motion = !reduced.matches
+    if (shot.p > 0.25) lastInput = timer
     const napping = motion && (timer - lastInput) % 29 > 21
     const emotion = timer < until ? mood : napping ? 'sleep' : 'smile'
     if (hero.dataset.mood !== emotion) {
@@ -327,7 +374,7 @@ export function mount(reduced, chime) {
     lookY = T.MathUtils.damp(lookY, pointerY, 5.8, dt)
     const t = motion ? timer : 0
     const intro = motion ? Math.pow(Math.max(0, 1 - t / 1.35), 4) : 0
-    const scroll = motion ? clamp(-a.top / a.height, 0, 1) : 0
+    const scroll = ease(0, 0.33, shot.p)
     const lean = motion
       ? emotion === 'love'
         ? 0.07 * Math.sin(t * 6)
@@ -341,8 +388,11 @@ export function mount(reduced, chime) {
     const bounce =
       motion && pulse < 0.92 ? Math.sin(pulse * 12) * Math.exp(-pulse * 4) : 0
     root.rotation.set(
-      pitch + (motion ? lookY * 0.053 : 0) - intro * 0.21,
-      yaw + (motion ? lookX * 0.11 : 0) - intro * 0.78 + -1.85 * scroll,
+      pitch * (1 - scroll) +
+        (motion ? lookY * 0.047 : 0) -
+        intro * 0.21 * (1 - scroll),
+      ((yaw % (2 * pi)) - intro * 0.78) * (1 - scroll) +
+        (motion ? lookX * (0.11 - 0.055 * scroll) : 0),
       Math.sin(t * 0.96) * 0.018 + bounce * 0.09 + lean,
       'YXZ',
     )
@@ -356,9 +406,9 @@ export function mount(reduced, chime) {
       Math.abs(pitch) * 1.9 + Math.abs(Math.sin(yaw)),
     )
     root.scale.setScalar(
-      1.01 * (1 - intro * 0.2 - scroll * 0.18 - spinning * 0.14),
+      1.01 * (1 - (1 - scroll) * (intro * 0.2 + spinning * 0.14)),
     )
-    monitor.rotation.set(0.255 + (napping ? 0.1 : 0), -0.59, -0.135, 'ZXY')
+
     keys.forEach((key, i) => {
       const elapsed =
         key === typedKey && timer - typedAt < 0.3
@@ -379,17 +429,27 @@ export function mount(reduced, chime) {
           : motion && t % 13 > 12.58
             ? 'wink'
             : 'smile'
-    paint(
+    direct(
+      shot,
+      t,
+      dt,
+      lookX,
+      lookY,
+      motion,
       timer - typedAt < 0.68 ? typedKey.name : face,
-      motion ? Math.round(lookX * 35) : 0,
-      motion ? Math.round(lookY * 27) : 0,
-      Math.round(-Math.sin(root.rotation.y) * 70),
-    )
-    stage.firstElementChild.style.opacity = String(
-      0.83 + 0.14 * Math.sin(t * 1.48) - scroll * 0.64,
+      now,
     )
     renderer.render(scene, camera)
-    if (motion || timer < until || pulse < 1.5 || timer - typedAt < 0.72) wake()
+    if (!document.body.classList.contains('live'))
+      document.body.classList.add('live')
+    if (
+      motion ||
+      now < activeUntil ||
+      timer < until ||
+      pulse < 1.5 ||
+      timer - typedAt < 0.72
+    )
+      wake()
   }
   const pi = Math.PI
   wake()

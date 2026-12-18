@@ -13,26 +13,28 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <header>
+      <a class="mark" href="#top" aria-label="Devaditya Roy home">dr.</a>
+      <nav aria-label="Main navigation">
+        <button id="menu" aria-controls="links" aria-expanded="false">
+          Menu
+        </button>
+        <div id="links">
+          <a href="#about">About</a><a href="#experience">Experience</a
+          ><a href="#education">Education</a><a href="#work">Projects</a
+          ><a href="#contact">Contact</a>
+        </div>
+        <button id="sound" aria-pressed="false">
+          <span class="bars" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i></span
+          ><span>Sound off</span>
+        </button>
+      </nav>
+    </header>
+    <div class="light" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true"></div>
     <main>
       <section id="top" aria-label="Introduction">
-        <header>
-          <a class="mark" href="#top" aria-label="Devaditya Roy home">dr.</a>
-          <nav aria-label="Main navigation">
-            <button id="menu" aria-controls="links" aria-expanded="false">
-              Menu
-            </button>
-            <div id="links">
-              <a href="#about">About</a><a href="#experience">Experience</a
-              ><a href="#education">Education</a><a href="#work">Projects</a
-              ><a href="#contact">Contact</a>
-            </div>
-            <button id="sound" aria-pressed="false">
-              <span class="bars" aria-hidden="true"
-                ><i></i><i></i><i></i><i></i><i></i></span
-              ><span>Sound off</span>
-            </button>
-          </nav>
-        </header>
         <div class="intro">
           <h1><span>Creative</span> <span>Developer.</span></h1>
           <p id="bio"></p>
@@ -96,7 +98,7 @@
           type="button"
           class="object"
           id="switch"
-          aria-label="Press the mechanical switch"
+          aria-label="Press the mechanical switch or play the A, D, S and R keys"
         >
           <span class="shadow"></span
           ><img src="/art/switch.webp" alt="" class="poster" loading="lazy" />
@@ -122,19 +124,17 @@
         aria-labelledby="work-title"
         aria-roledescription="carousel"
       >
-        <div class="work-head">
+        <div class="chapter-copy">
           <h2 id="work-title">Projects</h2>
-          <span id="count"></span>
-        </div>
-        <button class="gallery" aria-label="Open project"></button>
-        <div class="work-foot">
           <button id="project" aria-live="polite">
-            <strong></strong><span></span>
+            <strong></strong><span></span><u></u>
           </button>
           <div class="controls">
-            <button id="prev">Prev</button><button id="next">Next</button>
+            <button id="prev">Prev</button><span id="count"></span
+            ><button id="next">Next</button>
           </div>
         </div>
+        <button class="gallery" aria-label="Open project"></button>
       </section>
 
       <section class="chapter" id="contact" aria-labelledby="contact-title">
@@ -152,12 +152,11 @@
           ><img src="/art/phone.webp" alt="" class="poster" loading="lazy" />
         </button>
         <footer>
-          <a class="mark" href="#top" aria-label="Home">dr.</a
-          ><span id="copyright"></span><a href="#top">Back to top</a>
+          <span id="copyright"></span><a href="#top">Back to top</a>
         </footer>
       </section>
     </main>
-    <dialog aria-labelledby="dialog-title">
+    <dialog data-lenis-prevent aria-labelledby="dialog-title">
       <div class="sheet">
         <button class="close" aria-label="Close dialog">Close</button>
         <img id="cover" alt="" />

@@ -107,8 +107,37 @@ function crt(parent) {
   put(parent, screen, 0, 0.27, 0)
   const ctx = faceMap.image.getContext('2d')
   let last
-  return function paint(expression, lookX, lookY, glint) {
-    const id = [expression, lookX, lookY, glint].join()
+  function cover(image) {
+    const scale = Math.max(768 / image.naturalWidth, 608 / image.naturalHeight)
+    const w = image.naturalWidth * scale,
+      h = image.naturalHeight * scale
+    ctx.drawImage(
+      image,
+      (768 - w) * Number(image.dataset.focus),
+      (608 - h) / 2,
+      w,
+      h,
+    )
+  }
+  return function paint(
+    expression,
+    lookX,
+    lookY,
+    glint,
+    image,
+    previous,
+    power,
+    channel,
+  ) {
+    const id = [
+      expression,
+      lookX,
+      lookY,
+      glint,
+      power && image?.src,
+      Math.round(power * 80),
+      power && Math.round(channel * 60),
+    ].join()
     if (id === last) return
     last = id
     const g = ctx.createRadialGradient(365, 306, 10, 365, 306, 470)
@@ -203,6 +232,17 @@ function crt(parent) {
           }),
         )
       } else {
+        if (expression === 'study') {
+          for (const x of [-5.5, 0.5]) {
+            pixel(x, -4.6, 5, 0.65)
+            pixel(x, -0.42, 5, 0.65)
+            pixel(x, -4, 0.65, 3.6)
+            pixel(x + 4.35, -4, 0.65, 3.6)
+          }
+          pixel(-0.5, -3, 1, 0.65)
+          pixel(-7.2, -3, 1.7, 0.65)
+          pixel(5.5, -3, 1.7, 0.65)
+        }
         const blink = expression === 'blink'
         for (const x of [-3.5, 2.5]) {
           const shut = blink || (expression === 'wink' && x > 0)
@@ -216,6 +256,22 @@ function crt(parent) {
       }
     }
     ctx.restore()
+    if (image && power > 0) {
+      ctx.save()
+      const line = 608 * Math.min(power, channel)
+      if (previous && channel < 1) cover(previous)
+      ctx.beginPath()
+      ctx.rect(0, 0, 768, line)
+      ctx.clip()
+      cover(image)
+      if (line < 608) {
+        ctx.fillStyle = '#ffde91'
+        ctx.shadowBlur = 24
+        ctx.shadowColor = '#ff6a00'
+        ctx.fillRect(0, line - 5, 768, 5)
+      }
+      ctx.restore()
+    }
     // Soft studio window reflected by curved phosphor glass.
     ctx.save()
     ctx.translate(glint, 0)
@@ -451,7 +507,17 @@ function keyboard(root) {
   return { board, keys }
 }
 function cable(root, monitor, board) {
-  box(monitor, dark, 0.25, 0.196, 0.234, 0.035, 1.75, -1.29, -0.2)
+  const socket = box(
+    monitor,
+    dark,
+    0.25,
+    0.196,
+    0.234,
+    0.035,
+    1.75,
+    -1.29,
+    -0.2,
+  )
   box(board, dark, 0.188, 0.181, 0.23, 0.028, 2.19, 0, -0.27)
   const start = monitor.localToWorld(new V(1.84, -1.29, -0.2))
   const end = board.localToWorld(new V(2.26, 0, -0.27))
@@ -483,6 +549,7 @@ function cable(root, monitor, board) {
     new T.TubeGeometry(new T.CatmullRomCurve3(wire), 700, 0.051, 10, false),
     dark,
   )
+  return socket
 }
 export function makeComputer() {
   const root = new T.Group()
@@ -491,8 +558,8 @@ export function makeComputer() {
   const { board, keys } = keyboard(root)
   const accessories = put(root, new T.Group())
   accessories.add(board)
-  cable(accessories, monitor, board)
-  return { root, monitor, paint, accessories, keys }
+  const socket = cable(accessories, monitor, board)
+  return { root, monitor, paint, accessories, keys, socket }
 }
 
 export { box, mesh, disc, put, plastic, texture, decal, loft, molded }

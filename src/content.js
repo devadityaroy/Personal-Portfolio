@@ -12,24 +12,29 @@ export const profile = {
 export const projects = [
   {
     title: 'Forma',
+    tagline: 'A synthesizer you can play in your browser.',
     demo: 'notes',
     category: 'Interactive audio',
     image: '/art/forma.webp',
+    focus: 0.13,
     alt: 'A cream synthesizer with orange keys and glowing sequencer lights',
     description:
       'What would a browser instrument feel like under your fingertips? Play a few notes, then start the loop and improvise over it.',
   },
   {
     title: 'Relay',
+    tagline: 'A pocket tape deck with two sides to the story.',
     demo: 'tape',
     category: 'Product design',
     image: '/art/relay.webp',
+    focus: 0.13,
     alt: 'A blue metal cassette player with a silver volume dial',
     description:
       'A music player built around the ritual of turning a tape over. Play the loop, then flip to side B to hear a second melody over the same beat.',
   },
   {
     title: 'Luma',
+    tagline: 'A light installation that moves in waves.',
     demo: 'lights',
     category: 'Creative coding',
     image: '/art/luma.webp',
