@@ -1,15 +1,54 @@
-// Replace this sample copy and the concept studies with your own work.
 export const profile = {
   name: 'Devaditya Roy',
   role: 'Creative Developer.',
   bio: 'I’m Devaditya Roy, a software engineer with a soft spot for design.',
   statement: 'I’m Devaditya. I write software and design the way it feels.',
   interests:
-    'I’m drawn to tactile interfaces, playful motion and the little details that make digital things feel human.',
-  email: '',
+    'I build Salesforce tools at TCS and spend my free time behind a camera. Framing a photo and designing an interface start with the same question for me. What should you notice first?',
+  email: 'devaditya3578@gmail.com',
+  github: 'https://github.com/devadityaroy',
 }
 
 export const projects = [
+  {
+    title: 'ClaimSight',
+    tagline: 'A second look at property damage claims.',
+    category: 'React · TypeScript · Vite · Tailwind CSS',
+    image: '/art/claims.webp',
+    alt: 'An illustrated ClaimSight scanner reviewing a photo of a damaged roof',
+    repository: 'Repair-Estimates',
+    description:
+      'When a repair estimate disagrees with a photo, the adjuster needs to see why. I built a console that links each flagged discrepancy to the original image or PDF page.',
+    detail:
+      'The demo simulates the analysis behind a typed API. Reviewers can check each citation and export their findings as PDF, CSV or JSON.',
+  },
+  {
+    title: 'Tessera',
+    tagline: 'Support replies you can trace back to the source.',
+    category: 'Python · Hybrid search · SQLite · REST API',
+    image: '/art/tessera.webp',
+    alt: 'A cobalt blue Tessera printer issuing a numbered support ticket',
+    repository: 'Agentic-Support-Ticket',
+    description:
+      'I built a five-agent pipeline that classifies a ticket, finds relevant documentation and drafts a reply using only that evidence. It can ask for more detail or hand the case to a person.',
+    detail:
+      'Tessera combines keyword and semantic search. The same pipeline runs offline or with hosted services, with 47 evaluation cases covering eight metrics.',
+  },
+  {
+    title: 'SeeForMe',
+    tagline: 'A visual assistant for people with low vision.',
+    category: 'React · JavaScript · TensorFlow.js · PWA',
+    image: '/art/vision.webp',
+    alt: 'An ivory SeeForMe camera with a glowing lens and audio indicator',
+    repository: 'Real-Time-Visual-Assistance',
+    description:
+      'I separated urgent hazard alerts from slower requests like reading a sign. Detection runs on the device, with a target response time under 200 ms, even offline.',
+    detail:
+      'Voice commands, audio cues and haptics help users find objects and read text. I separated the logic from browser APIs so I could test it with 93 unit tests.',
+  },
+]
+
+export const playground = [
   {
     title: 'Forma',
     tagline: 'A synthesizer you can play in your browser.',
@@ -44,38 +83,73 @@ export const projects = [
   },
 ]
 
-// Sample entries only. Change the meta fields to your organization and dates.
+export const role = {
+  company: 'Tata Consultancy Services',
+  title: 'Systems Engineer (Salesforce Developer)',
+  dates: 'Jan 2026 – Present',
+  location: 'Coimbatore, Tamil Nadu, India',
+}
 export const experience = [
   {
-    title: 'Software engineering',
+    title: 'Production support',
     description:
-      'Making complex interfaces feel quick, from the first request to the last click.',
-    meta: 'Sample role · Frontend engineer',
+      'I triage Salesforce CRM tickets by severity for an enterprise retail client, keep stakeholders updated and resolve issues within the agreed service levels.',
   },
   {
-    title: 'Interface design',
+    title: 'Root cause analysis',
     description:
-      'Prototyping interactions and turning repeated patterns into a shared design system.',
-    meta: 'Sample role · Design engineer',
+      'I trace bugs through Apex, Flows and Lightning components, test each fix in a sandbox before release and document the cause and solution in the ticket.',
   },
   {
-    title: 'Creative coding',
+    title: 'Enhancements',
     description:
-      'Combining 3D graphics, sound and small surprises in the browser.',
-    meta: 'Sample role · Creative developer',
+      'I work with QA and teams across the business to deliver change requests through Salesforce configuration, automation and data fixes.',
   },
 ]
 export const education = [
   {
-    meta: 'Sample degree',
-    title: 'Computer Science',
-    description:
-      'Algorithms, data structures and the systems that make software work.',
+    meta: 'Sep 2021 – Sep 2025 · Kolkata, India',
+    title: 'Information Technology',
+    description: 'Institute of Engineering & Management (IEM)',
+    result: 'Bachelor of Technology · CGPA 8.35 / 10',
   },
   {
-    meta: 'Sample independent study',
-    title: 'Design & Motion',
-    description:
-      'Type, timing and the physics of movement in digital interfaces.',
+    meta: 'Completed Jun 2021 · Kolkata, India',
+    title: 'Computer Science',
+    description: 'St. Stephen’s School, DumDum',
+    result: 'Higher Secondary · 88.16%',
   },
 ]
+export const lists = {
+  certificates: {
+    title: 'Certifications',
+    label: 'Education',
+    items: [
+      ['Google Cloud Facilitator Program', 'Qwiklabs / Google Cloud'],
+      ['Android Development with Kotlin', 'SmartInternz / Google'],
+      ['Claude Architect Professional Certification', 'Anthropic'],
+    ],
+  },
+  skills: {
+    title: 'My toolkit',
+    label: 'About me',
+    items: [
+      [
+        'Languages',
+        'Python, JavaScript, TypeScript, Kotlin, SQL, HTML and CSS',
+      ],
+      [
+        'Frameworks and libraries',
+        'React, Tailwind CSS, TensorFlow.js, .NET Framework and Android SDK',
+      ],
+      [
+        'Tools and platforms',
+        'Salesforce CRM, Git, GitHub, Google Cloud, Figma and Canva',
+      ],
+      [
+        'Engineering',
+        'REST APIs, hybrid search, system design, OOP, MVVM, Agile, Scrum, SDLC and technical documentation',
+      ],
+    ],
+  },
+}

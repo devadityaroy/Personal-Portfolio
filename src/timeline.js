@@ -36,6 +36,14 @@ export function timeline(reduced, wake) {
   const header = document.querySelector('header')
   const base = document.querySelector('.base')
   const light = document.querySelector('.light')
+  // Only the broad wash of light changes here. Keep the text and 3D canvas
+  // at their original resolution without re-rasterizing a full-page gradient.
+  const wash = document.createElement('canvas')
+  wash.width = 320
+  wash.height = 180
+  const ctx = wash.getContext('2d', { alpha: false })
+  light.append(wash)
+  let lastWash = ''
   const shadow = document.querySelector('.ground')
   const phone = matchMedia('(max-aspect-ratio:1/1)')
   const page = document.documentElement
@@ -49,12 +57,14 @@ export function timeline(reduced, wake) {
         : Math.max(s.offsetTop, s.offsetTop + (s.offsetHeight - h) * 0.5),
     )
     anchors[5] = page.scrollHeight - h
+    // Clear translations together, then do one layout read for all targets.
+    for (const el of targets) el.style.translate = 'none'
+    const y = scrollY
     rects = targets.map((el, i) => {
-      el.style.translate = 'none'
       const a = el.getBoundingClientRect()
       return [
         a.left + a.width * 0.5,
-        a.top + scrollY + a.height * 0.5 - anchors[i],
+        a.top + y + a.height * 0.5 - anchors[i],
         a.width,
       ]
     })
@@ -75,11 +85,11 @@ export function timeline(reduced, wake) {
   configure()
   const observer = new ResizeObserver(measure)
   sections.forEach((s) => observer.observe(s))
+  observer.observe(labels[4])
   reduced.addEventListener('change', configure)
   window.addEventListener('resize', measure)
   document.fonts.ready.then(measure)
   function jump(index, instant = false) {
-    measure()
     const top = anchors[index]
     if (lenis)
       lenis.scrollTo(top, {
@@ -148,9 +158,26 @@ export function timeline(reduced, wake) {
     const hues = colors[i].map((c, j) =>
       Math.round(mix(c, colors[i + 1][j], fade)),
     )
-    light.style.setProperty('--color', 'rgb(' + hues.slice(0, 3) + ')')
-    light.style.setProperty('--halo', 'rgb(' + hues.slice(3) + ')')
-    light.style.setProperty('--x', (100 * x) / w + '%')
+    const center = x / w
+    const paintKey = hues.join(',') + ':' + center.toFixed(4)
+    if (lastWash !== paintKey) {
+      lastWash = paintKey
+      const rx = Math.max(center, 1 - center) * Math.SQRT2 * 0.65
+      const ry = 0.56 * Math.SQRT2 * 0.65
+      ctx.setTransform(
+        rx * wash.width,
+        0,
+        0,
+        ry * wash.height,
+        center * wash.width,
+        0.44 * wash.height,
+      )
+      const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+      gradient.addColorStop(0, 'rgb(' + hues.slice(3) + ')')
+      gradient.addColorStop(1, 'rgb(' + hues.slice(0, 3) + ')')
+      ctx.fillStyle = gradient
+      ctx.fillRect(-4, -4, 8, 8)
+    }
     header.style.color =
       hues[0] + hues[1] * 1.75 + hues[2] * 0.3 < 390 ? '#fff1da' : ''
     header.classList.toggle('folded', p > 0.19)
@@ -158,6 +185,7 @@ export function timeline(reduced, wake) {
     const nearest = Math.round(p)
     if (!small && !reduced.matches) {
       targets.forEach((target, k) => {
+        if (last && k !== nearest && k !== last.nearest) return
         const offset = k === nearest ? y - anchors[k] : 0
         target.style.translate = '0 ' + offset + 'px'
         target.style.pointerEvents =
@@ -174,6 +202,7 @@ export function timeline(reduced, wake) {
       })
     }
     labels.forEach((el, k) => {
+      if (last && Math.abs(k - progress) > 1 && Math.abs(k - last.p) > 1) return
       const rel = (anchors[k] - y) / h
       const travel = Math.abs(k - progress)
       const amt = small
@@ -203,15 +232,18 @@ export function timeline(reduced, wake) {
       [4, 0, 0.455, 0.77, 0.6],
       [5, 0, 0.406, 0.73, 0.74],
     ])
-    shadow.style.width = size * sw + 'px'
-    shadow.style.height = size * 0.098 + 'px'
+
     shadow.style.opacity = opacity
     shadow.style.transform =
       'translate3d(' +
       (x + size * (sx - sw / 2)) +
       'px,' +
       (centerY + size * (sy - 0.049)) +
-      'px,0)'
+      'px,0) scale(' +
+      (size * sw) / 800 +
+      ',' +
+      (size * 0.098) / 100 +
+      ')'
     return (last = {
       y,
       p: progress,

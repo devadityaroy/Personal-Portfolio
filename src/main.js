@@ -1,5 +1,13 @@
 import { demo } from './demos.js'
-import { profile, projects, experience, education } from './content.js'
+import {
+  profile,
+  projects,
+  playground,
+  experience,
+  education,
+  role,
+  lists,
+} from './content.js'
 
 const $ = (selector) => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -53,11 +61,32 @@ document
   .forEach((a) => a.addEventListener('click', () => chime([523, 784])))
 const gallery = $('.gallery'),
   dialog = $('dialog')
-let current = 0
+$('#github').href = profile.github + '?tab=repositories'
+let current = 0,
+  collection = projects
+const collectionButton = $('#collection')
+let lastProject = 0,
+  lastExperiment = 0
+collectionButton.onclick = () => {
+  if (collection === projects) {
+    lastProject = current
+    collection = playground
+    current = lastExperiment
+  } else {
+    lastExperiment = current
+    collection = projects
+    current = lastProject
+  }
+  const playing = collection === playground
+  $('#work-title').textContent = playing ? 'Playground' : 'Projects'
+  collectionButton.textContent = playing ? 'Projects' : 'Playground'
+  collectionButton.setAttribute('aria-pressed', String(playing))
+  slide()
+}
 const two = (n) => String(n).padStart(2, '0')
 function slide(direction = 0) {
-  current = (current + direction + projects.length) % projects.length
-  const project = projects[current]
+  current = (current + direction + collection.length) % collection.length
+  const project = collection[current]
   const image = new Image()
   image.src = project.image
   image.alt = project.alt
@@ -66,25 +95,29 @@ function slide(direction = 0) {
   gallery.append(image)
   if (old) {
     chime(direction > 0 ? [392, 523] : [523, 392])
-    const animation = image.animate(
-      [
+    if (document.body.classList.contains('live')) old.remove()
+    else {
+      const animation = image.animate(
+        [
+          {
+            clipPath: direction > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)',
+            transform: 'scale(1.12)',
+          },
+          { clipPath: 'inset(0 0 0 0)', transform: 'scale(1)' },
+        ],
         {
-          clipPath: direction > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)',
-          transform: 'scale(1.12)',
+          duration: reduced.matches ? 0 : 780,
+          easing: 'cubic-bezier(.74,0,.16,1)',
         },
-        { clipPath: 'inset(0 0 0 0)', transform: 'scale(1)' },
-      ],
-      {
-        duration: reduced.matches ? 0 : 780,
-        easing: 'cubic-bezier(.74,0,.16,1)',
-      },
-    )
-    animation.onfinish = () => old.remove()
+      )
+      animation.onfinish = () => old.remove()
+    }
   }
   gallery.setAttribute('aria-label', 'View ' + project.title)
-  $('#count').textContent = two(current + 1) + ' / ' + two(projects.length)
+  $('#count').textContent = two(current + 1) + ' / ' + two(collection.length)
   $('#project strong').textContent = project.title
   $('#project span').textContent = project.tagline || project.category
+  $('#project').classList.toggle('long-name', project.title.length >= 8)
   $('#project u').textContent = project.demo
     ? 'Play with ' + project.title
     : 'View project'
@@ -129,22 +162,37 @@ dialog.addEventListener('close', () => {
   stopDemo?.()
   $('.demo').replaceChildren()
 })
-function openDetails(project) {
+function openDetails(project, list) {
+  const info = $('.detail dl')
+  info.replaceChildren()
+  info.hidden = !list
+  if (list)
+    for (const [name, value] of list.items) {
+      element('dt', name, info)
+      element('dd', value, info)
+    }
+  const repo = $('#repo')
+  repo.hidden = !project?.repository
+  if (project?.repository) repo.href = profile.github + '/' + project.repository
+  else repo.removeAttribute('href')
+  $('#more').hidden = !project?.detail
+  $('#more').textContent = project?.detail || ''
+  $('.detail p').hidden = !!list
   stopDemo = demo($('.demo'), project?.demo, reduced)
-  const contact = !project
-  $('#cover').hidden = contact
+  const contact = !project && !list
+  $('#cover').hidden = !project
   if (project) {
     $('#cover').src = project.image
     $('#cover').alt = project.alt
   }
   $('.detail small').textContent = contact
     ? 'Contact'
-    : (project.label || 'Concept') + ' / ' + project.category
-  $('#dialog-title').textContent = project?.title || 'Say hello'
+    : list?.label || project.category
+  $('#dialog-title').textContent = project?.title || list?.title || 'Say hello'
   $('.detail p').textContent =
     project?.description ||
     (profile.email
-      ? 'Get in touch by email.'
+      ? 'Have a project or a role in mind? I’d love to hear about it.'
       : 'Contact details are coming soon.')
   $('#email').hidden = !contact || !profile.email
   $('#email').textContent = profile.email
@@ -153,7 +201,7 @@ function openDetails(project) {
   dialog.scrollTop = 0
   chime([523, 659, 784])
 }
-gallery.onclick = $('#project').onclick = () => openDetails(projects[current])
+gallery.onclick = $('#project').onclick = () => openDetails(collection[current])
 $('#hello').onclick = () => openDetails()
 $('.close').onclick = () => dialog.close()
 dialog.onclick = (e) => {
@@ -180,6 +228,12 @@ function element(tag, text, parent) {
   parent.append(el)
   return el
 }
+for (const [id, list] of Object.entries(lists))
+  $('#' + id).onclick = () => openDetails(null, list)
+const employer = $('#employer')
+element('strong', role.company, employer)
+element('span', role.title, employer)
+element('small', role.dates + ' · ' + role.location, employer)
 for (const [i, item] of experience.entries()) {
   const row = element('article', '', $('#roles'))
   const heading = element('h3', '', row)
@@ -187,7 +241,7 @@ for (const [i, item] of experience.entries()) {
   const expand = element('div', '', row)
   const details = element('div', '', expand)
   element('p', item.description, details)
-  element('small', item.meta, details)
+
   expand.id = 'role-' + i
   toggle.setAttribute('aria-controls', expand.id)
   toggle.setAttribute('aria-expanded', String(i === 0))
@@ -207,6 +261,7 @@ for (const item of education) {
   element('small', item.meta, row)
   element('h3', item.title, row)
   element('p', item.description, row)
+  element('small', item.result, row)
 }
 $('#flip').onclick = () => $('#disk').click()
 $('#phone').onclick = () => {

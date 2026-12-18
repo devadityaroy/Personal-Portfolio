@@ -1177,3 +1177,245 @@ header.zoom:has([aria-expanded='true']) {
     font-size: min(5vw, 10svh);
   }
 }
+.ground {
+  width: 800px;
+  height: 100px;
+  transform-origin: top left;
+}
+.extra,
+#email {
+  font-weight: 650;
+  letter-spacing: -0.034em;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+  text-decoration-thickness: 0.07em;
+  transition: text-underline-offset 0.3s var(--ease);
+}
+.extra:hover,
+#email:hover {
+  text-underline-offset: 0.31em;
+}
+.extra {
+  font-size: var(--ui);
+  padding: 0.45em 0;
+}
+#skills {
+  margin-left: 1.4em;
+}
+#employer > * {
+  display: block;
+  line-height: 1.22;
+}
+#employer strong {
+  font-size: min(2.42vw, 4.32svh);
+  letter-spacing: -0.045em;
+}
+#employer span {
+  font-size: min(1.84vw, 3.4svh);
+  margin: 0.26em 0;
+}
+#employer small {
+  font-size: clamp(0.78rem, 1.18vw, 1.5rem);
+  font-weight: 520;
+  opacity: 0.84;
+}
+#employer {
+  margin: 0 0 min(1vw, 2svh);
+}
+#roles {
+  min-height: min(24vw, 42svh);
+}
+#roles p {
+  font-size: clamp(1rem, min(1.55vw, 2.8svh), 2.2rem);
+  max-width: 27em;
+  margin-bottom: 1.1em;
+}
+#roles button {
+  padding-block: 0.46em;
+}
+#roles button[aria-expanded='true'] {
+  font-size: min(4.15vw, 6.65svh);
+  padding-block: 0.23em 0.28em;
+}
+#education h2 {
+  margin-bottom: min(3.2vw, 5svh);
+}
+#studies h3 {
+  font-size: min(4.35vw, 7.4svh);
+}
+#studies p {
+  font-size: clamp(1rem, min(1.63vw, 2.86svh), 2.45rem);
+  margin-bottom: 0.26em;
+}
+#studies article + article {
+  margin-top: min(2.35vw, 4svh);
+}
+#certificates {
+  margin-top: 1.2em;
+}
+#project.long-name strong {
+  font-size: min(8.1vw, 14svh);
+}
+#work-title {
+  white-space: nowrap;
+}
+#work .chapter-copy:has(#collection[aria-pressed='true']) h2 {
+  font-size: min(6.4vw, 11svh);
+}
+#github {
+  display: inline-block;
+}
+.controls {
+  gap: 1.36em;
+  margin-top: min(2.48vw, 4.25svh);
+}
+#collection {
+  margin-left: 0.4em;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.detail dl {
+  margin-bottom: 0;
+}
+.detail dt {
+  font-size: clamp(1.1rem, 1.65vw, 1.5rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.detail dd {
+  margin: 0.3em 0 1.15em;
+  line-height: 1.42;
+  font-size: clamp(1rem, 1.32vw, 1.25rem);
+}
+.detail dd:last-child {
+  margin-bottom: 0;
+}
+#more {
+  margin-top: 0.7em;
+}
+#repo {
+  display: inline-block;
+  margin-top: 0.9em;
+}
+#repo[hidden] {
+  display: none;
+}
+#cover:not([hidden]) {
+  display: block;
+}
+.detail:has(#repo:not([hidden])) {
+  padding: clamp(1.25rem, 2.6vw, 2.3rem);
+}
+.detail:has(#repo:not([hidden])) p {
+  font-size: clamp(1rem, 1.34vw, 1.24rem);
+}
+.detail:has(#repo:not([hidden])) h2 {
+  font-size: clamp(2.4rem, 5.4vw, 4.8rem);
+}
+dialog:has(#repo:not([hidden])) #cover {
+  aspect-ratio: 3.15;
+}
+@media (max-aspect-ratio: 1/1) {
+  #employer strong {
+    font-size: min(6vw, 3.12svh);
+  }
+  #employer span {
+    font-size: clamp(0.89rem, 4.16vw, 1.46rem);
+  }
+  #employer small,
+  #studies small {
+    font-size: clamp(0.75rem, 3.54vw, 1rem);
+  }
+  #employer {
+    margin-bottom: 1svh;
+  }
+  #roles {
+    min-height: 29svh;
+  }
+  #roles p {
+    font-size: clamp(0.93rem, min(4.14vw, 2.16svh), 1.32rem);
+  }
+  #roles button[aria-expanded='true'],
+  #studies h3 {
+    font-size: min(9.1vw, 4.85svh);
+  }
+  #roles button {
+    padding-block: 0.44em;
+  }
+  #studies p {
+    font-size: var(--read);
+  }
+  #studies article + article {
+    margin-top: 2svh;
+  }
+  #certificates {
+    margin-top: 0.7em;
+  }
+  #project.long-name strong {
+    font-size: min(18vw, 9.45svh);
+  }
+  #work .chapter-copy:has(#collection[aria-pressed='true']) h2 {
+    font-size: min(15vw, 8.6svh);
+  }
+  .controls {
+    gap: 0.4em;
+    font-size: clamp(0.88rem, 4.25vw, 1.25rem);
+    margin-top: 1.1svh;
+  }
+  .extra {
+    font-size: clamp(0.94rem, 4.1vw, 1.32rem);
+  }
+  #experience {
+    padding-block: 8svh 6svh;
+  }
+  #switch {
+    width: min(96vw, 44svh);
+    height: min(84vw, 35svh);
+  }
+  #experience h2#experience-title {
+    margin-bottom: 1.7svh;
+  }
+  #about #interests {
+    font-size: clamp(1rem, min(4.55vw, 2.15svh), 1.55rem);
+  }
+  #email {
+    overflow-wrap: anywhere;
+  }
+  .detail h2 {
+    font-size: clamp(2rem, 10.5vw, 4rem);
+  }
+  dialog:has(#cover[hidden]) .detail {
+    padding-top: 3.2rem;
+  }
+}
+
+.light canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.live .light {
+  background: none;
+}
+.live .object .poster {
+  display: none;
+}
+#work .controls button {
+  scroll-margin-block-start: min(38vw, 57svh);
+}
+@media (max-aspect-ratio: 1/1) {
+  #work .controls button,
+  #github,
+  #certificates,
+  #skills,
+  #flip {
+    scroll-margin-block-start: 76svh;
+  }
+  #work .gallery,
+  #books,
+  #disk,
+  #switch,
+  #phone {
+    scroll-margin-block-end: 46svh;
+  }
+}

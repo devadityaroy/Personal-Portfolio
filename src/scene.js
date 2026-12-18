@@ -3,7 +3,7 @@ import { studio } from './studio.js'
 import * as T from 'three'
 import { makeComputer } from './model.js'
 
-export function mount(reduced, chime) {
+export async function mount(reduced, chime) {
   const hero = document.querySelector('#hero-stage')
   const stage = hero
   const renderer = new T.WebGLRenderer({
@@ -36,6 +36,28 @@ export function mount(reduced, chime) {
   light(0xfff5e9, 2.18, -4, 6, 5)
   light(0xffe6c9, 2.44, 2, 4, -5)
   light(0xff9e67, 0.57, 5, 0, 2)
+  // Compile variants before their first scroll reveal. Three can submit
+  // compilation asynchronously on platforms with parallel shader support.
+  // WebKit can defer pipeline construction until a material's first draw.
+  // Warm every rig in a one-pixel buffer before attaching the live canvas.
+  renderer.setSize(1, 1, false)
+  await renderer.compileAsync(scene, camera)
+  renderer.render(scene, camera)
+  scene.matrixWorldAutoUpdate = false
+  const gallery = document.querySelector('.gallery')
+  const firstPhoto = gallery.lastElementChild
+  firstPhoto
+    .decode()
+    .then(() => {
+      const preload = () => {
+        if (gallery.lastElementChild === firstPhoto)
+          buddy.paint.prepare(firstPhoto, renderer)
+      }
+      if (window.requestIdleCallback)
+        window.requestIdleCallback(preload, { timeout: 1200 })
+      else setTimeout(preload, 300)
+    })
+    .catch(() => {})
   const clock = new T.Clock()
   let down,
     dx = 0,
@@ -58,10 +80,12 @@ export function mount(reduced, chime) {
     if (!stage) return
     const w = document.documentElement.clientWidth,
       h = innerHeight
-    renderer.setPixelRatio(
-      Math.min(2, devicePixelRatio, Math.sqrt(2900000 / (w * h))),
+    const dpr = Math.min(2, devicePixelRatio, Math.sqrt(2900000 / (w * h)))
+    if (
+      screen.width !== Math.floor(w * dpr) ||
+      screen.height !== Math.floor(h * dpr)
     )
-    renderer.setSize(w, h, false)
+      renderer.setDrawingBufferSize(w, h, dpr)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     wake()
@@ -233,6 +257,10 @@ export function mount(reduced, chime) {
       down.y = e.clientY
       lastDrag = timer
     } else if (e.pointerType === 'mouse') {
+      pointerX = (e.clientX / innerWidth) * 2 - 1
+      pointerY = (e.clientY / innerHeight) * 2 - 1
+      // Avoid a layout read for the opening model on later chapters.
+      if (scrollY > innerHeight) return
       const b = canvas.getBoundingClientRect()
       const x = (e.clientX - b.left) / b.width,
         y = (e.clientY - b.top) / b.height
@@ -250,8 +278,6 @@ export function mount(reduced, chime) {
           stroke = 0
         }
       }
-      pointerX = (e.clientX / innerWidth) * 2 - 1
-      pointerY = (e.clientY / innerHeight) * 2 - 1
     }
     wake()
   })
@@ -306,7 +332,8 @@ export function mount(reduced, chime) {
     )
     ray.setFromCamera(cursor, camera)
     const hit = ray.intersectObject(root, true)[0]
-    const key = hit?.object.parent
+    const key =
+      hit && keys[hit.object.geometry.attributes.keyId?.getX(hit.face.a)]
     if (keys.includes(key) && key.name.length === 1) type(key)
     else respond()
   }
@@ -333,12 +360,18 @@ export function mount(reduced, chime) {
   for (const ev of ['scroll', 'pageshow', 'visibilitychange'])
     window.addEventListener(ev, wake, { passive: true })
   document.addEventListener('visibilitychange', wake)
-  screen.addEventListener('webglcontextlost', () =>
-    document.body.classList.remove('live'),
-  )
-  screen.addEventListener('webglcontextrestored', wake)
+  let contextLost = false
+  screen.addEventListener('webglcontextlost', () => {
+    contextLost = true
+    document.body.classList.remove('live')
+  })
+  screen.addEventListener('webglcontextrestored', () => {
+    contextLost = false
+    activate()
+  })
   function frame(now) {
     nextFrame = null
+    if (document.hidden || contextLost) return
     const shot = tick(now)
     if (now > activeUntil && now - lastDraw < 32 && !reduced.matches) {
       wake()
@@ -414,11 +447,12 @@ export function mount(reduced, chime) {
         key === typedKey && timer - typedAt < 0.3
           ? timer - typedAt
           : pulse - i * 0.011
-      key.position.y =
-        0.13 -
-        (motion && elapsed > 0 && elapsed < 0.23
+      buddy.pressKey(
+        i,
+        motion && elapsed > 0 && elapsed < 0.23
           ? 0.074 * Math.sin((elapsed * pi) / 0.23)
-          : 0)
+          : 0,
+      )
     })
     const blinking = motion && (t % 4.25 > 4.09 || t % 10 > 9.8)
     const face =
@@ -439,6 +473,9 @@ export function mount(reduced, chime) {
       timer - typedAt < 0.68 ? typedKey.name : face,
       now,
     )
+    // Three normally updates hidden subtrees too, including both keyboards.
+    for (const child of scene.children)
+      if (child.visible) child.updateMatrixWorld()
     renderer.render(scene, camera)
     if (!document.body.classList.contains('live'))
       document.body.classList.add('live')

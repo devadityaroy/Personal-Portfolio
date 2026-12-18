@@ -61,6 +61,13 @@ export function cord(scene) {
       0.23, -0.06, 0.11, -0.1, 0,
     ],
   ]
+  geometry.setDrawRange(0, indices.length)
+  positions.setUsage(T.DynamicDrawUsage)
+  normals.setUsage(T.DynamicDrawUsage)
+  const circle = Array.from({ length: sides }, (_, j) => [
+    Math.cos((j * 2 * Math.PI) / sides),
+    Math.sin((j * 2 * Math.PI) / sides),
+  ])
   let previous
   const pos = new T.Vector3(),
     tan = new T.Vector3()
@@ -93,10 +100,9 @@ export function cord(scene) {
       spline.getPoint(i / n, pos)
       spline.getTangent(i / n, tan)
       for (let j = 0; j < sides; j++) {
-        const a = (j * Math.PI * 2) / sides
-        const x = -Math.cos(a) * tan.y,
-          y = Math.cos(a) * tan.x,
-          z = Math.sin(a)
+        const [cos, z] = circle[j]
+        const x = -cos * tan.y,
+          y = cos * tan.x
         normals.setXYZ(i * sides + j, x, y, z)
         positions.setXYZ(
           i * sides + j,

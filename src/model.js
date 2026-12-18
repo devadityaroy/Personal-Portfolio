@@ -1,3 +1,5 @@
+import { batchParts, batchKeys } from './batch.js'
+import { display } from './display.js'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
@@ -97,64 +99,29 @@ function decal(parent, w, h, map, ...position) {
   return mesh(parent, new T.PlaneGeometry(w, h), mat, ...position)
 }
 function crt(parent) {
-  const faceMap = texture(768, 608, () => {})
+  const { material, paint, prepare } = display(drawFace, drawWindow)
   const glass = []
   for (let i = 0; i <= 26; i++) {
     const f = 1 - (i / 26) * 0.9999
     glass.push([2.63 * f, 2.09 * f, 0.29 * f, 1.173 + 0.136 * (1 - f * f)])
   }
-  const screen = loft(glass, new T.MeshBasicMaterial({ map: faceMap }), 20)
+  const screen = loft(glass, material, 20)
   put(parent, screen, 0, 0.27, 0)
-  const ctx = faceMap.image.getContext('2d')
-  let last
-  function cover(image) {
-    const scale = Math.max(768 / image.naturalWidth, 608 / image.naturalHeight)
-    const w = image.naturalWidth * scale,
-      h = image.naturalHeight * scale
-    ctx.drawImage(
-      image,
-      (768 - w) * Number(image.dataset.focus),
-      (608 - h) / 2,
-      w,
-      h,
-    )
-  }
-  return function paint(
-    expression,
-    lookX,
-    lookY,
-    glint,
-    image,
-    previous,
-    power,
-    channel,
-  ) {
-    const id = [
-      expression,
-      lookX,
-      lookY,
-      glint,
-      power && image?.src,
-      Math.round(power * 80),
-      power && Math.round(channel * 60),
-    ].join()
-    if (id === last) return
-    last = id
-    const g = ctx.createRadialGradient(365, 306, 10, 365, 306, 470)
-    g.addColorStop(0, '#35221b')
-    g.addColorStop(0.7, '#211816')
-    g.addColorStop(1, '#060405')
-    ctx.fillStyle = g
-    ctx.fillRect(0, 0, 768, 608)
+  paint.prepare = prepare
+  return paint
+  function drawFace(ctx, expression) {
     ctx.save()
-    ctx.translate(384 + lookX, 304 + lookY)
+    ctx.translate(384, 304)
     ctx.fillStyle = '#ffae51'
     ctx.shadowColor = '#ff5411'
     function pixel(x, y, w = 1, h = 1) {
-      ctx.fillRect(x * 35, y * 35, w * 35, h * 35)
+      ctx.rect(x * 35, y * 35, w * 35, h * 35)
     }
     for (const radius of [72, 24, 7]) {
+      ctx.beginPath()
       ctx.shadowBlur = radius
+      ctx.fillStyle = expression === 'love' ? '#ff9987' : '#ffae51'
+      ctx.shadowColor = expression === 'love' ? '#ff3917' : '#ff5411'
       if (expression.length === 1) {
         ctx.font = 'bold 310px monospace'
         ctx.textAlign = 'center'
@@ -214,8 +181,6 @@ function crt(parent) {
           pixel(-5.1, 0.65, 1.4, 0.44)
           pixel(3.7, 0.65, 1.4, 0.44)
         }
-        ctx.fillStyle = '#ffae51'
-        ctx.shadowColor = '#ff5411'
       } else if (expression === 'heart') {
         const rows = [
           '01100110',
@@ -254,27 +219,12 @@ function crt(parent) {
         pixel(2, 1.65, 1.5)
         pixel(-2, 2.65, 4)
       }
+      ctx.fill()
     }
     ctx.restore()
-    if (image && power > 0) {
-      ctx.save()
-      const line = 608 * Math.min(power, channel)
-      if (previous && channel < 1) cover(previous)
-      ctx.beginPath()
-      ctx.rect(0, 0, 768, line)
-      ctx.clip()
-      cover(image)
-      if (line < 608) {
-        ctx.fillStyle = '#ffde91'
-        ctx.shadowBlur = 24
-        ctx.shadowColor = '#ff6a00'
-        ctx.fillRect(0, line - 5, 768, 5)
-      }
-      ctx.restore()
-    }
-    // Soft studio window reflected by curved phosphor glass.
+  }
+  function drawWindow(ctx) {
     ctx.save()
-    ctx.translate(glint, 0)
     ctx.filter = 'blur(4px)'
     const reflection = ctx.createLinearGradient(55, 32, 218, 244)
     reflection.addColorStop(0, '#fffaff9c')
@@ -303,9 +253,6 @@ function crt(parent) {
       }
     }
     ctx.restore()
-    ctx.fillStyle = 'rgba(0,0,0,.08)'
-    for (let y = 0; y < 608; y += 4) ctx.fillRect(0, y, 768, 1)
-    faceMap.needsUpdate = true
   }
 }
 function computer(root) {
@@ -559,7 +506,9 @@ export function makeComputer() {
   const accessories = put(root, new T.Group())
   accessories.add(board)
   const socket = cable(accessories, monitor, board)
-  return { root, monitor, paint, accessories, keys, socket }
+  batchParts(monitor, socket)
+  const pressKey = batchKeys(board, keys)
+  return { root, monitor, paint, accessories, keys, socket, pressKey }
 }
 
 export { box, mesh, disc, put, plastic, texture, decal, loft, molded }

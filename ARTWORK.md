@@ -54,3 +54,8 @@ The rendered models use Three.js. The fallback files are public/art/disk.webp, p
 ## Continuous studio art direction
 
 Five additional layout studies used the original computer as a visual reference. The briefs paired a smiling computer with the ejected floppy on apricot, floating keycaps with an exploded switch in warm dark light, a computer wearing pixel glasses with books on blue, a close-up of the CRT gallery on cream, and a phone receiver with heart eyes on orange. The studies guided scale, type and lighting. All five compositions are built from live Three.js geometry and HTML text. The project photos are mapped to the CRT in code. The reference layouts are not distributed with the site.
+
+
+## Project covers
+
+The three GitHub case studies have original illustrative covers generated with ImageGen. The ClaimSight scanner, Tessera ticket printer and SeeForMe camera are visual metaphors for the software. All three use the same warm, close-up industrial design photography style and are served as 1280-pixel-wide WebP files. The separate Playground collection retains the original instruments and light study.

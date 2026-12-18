@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { disk, keySwitch, books, phone } from './objects.js'
 import { ease, mix, sample } from './timeline.js'
+import { batchParts } from './batch.js'
 import { cord } from './cord.js'
 
 // An off-axis projection per rig preserves the composition at any aspect
@@ -55,6 +56,7 @@ export function studio(scene, buddy, chime, wake, camera) {
     wrapper.add(pivot)
     pivot.add(model)
     const object = build(model)
+    batchParts(model)
     const el = document.getElementById(
       ['disk', 'switch', 'books', 'phone'][index],
     )
@@ -292,6 +294,7 @@ export function studio(scene, buddy, chime, wake, camera) {
     place(line, frame, 0, 0, 1, -10)
     drawCord(frame)
 
+    if (!computer.visible) return
     const photo = gallery.lastElementChild
     if (photo !== image && photo?.naturalWidth) {
       previous = image

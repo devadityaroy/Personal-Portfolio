@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ff5d1c" />
     <meta
       name="description"
-      content="Devaditya Roy, a software engineer with a soft spot for design. An interactive collection of experiments in software, sound and motion."
+      content="Devaditya Roy, a software engineer with a soft spot for design. Systems Engineer at Tata Consultancy Services. Explore ClaimSight, Tessera and SeeForMe."
     />
     <title>Devaditya Roy — Creative Developer</title>
     <link rel="icon" href="/favicon.svg" />
@@ -83,6 +83,7 @@
           <p id="statement"></p>
           <p id="interests"></p>
           <button id="flip">Flip disk</button>
+          <button class="extra" id="skills">My toolkit</button>
         </div>
       </section>
       <section
@@ -92,6 +93,7 @@
       >
         <div class="chapter-copy">
           <h2 id="experience-title">Experience</h2>
+          <div id="employer"></div>
           <div id="roles"></div>
         </div>
         <button
@@ -117,6 +119,7 @@
         <div class="chapter-copy">
           <h2 id="education-title">Education</h2>
           <div id="studies"></div>
+          <button class="extra" id="certificates">Certifications</button>
         </div>
       </section>
       <section
@@ -129,9 +132,13 @@
           <button id="project" aria-live="polite">
             <strong></strong><span></span><u></u>
           </button>
+          <a class="extra" id="github" target="_blank" rel="noopener noreferrer"
+            >More on GitHub ↗</a
+          >
           <div class="controls">
             <button id="prev">Prev</button><span id="count"></span
-            ><button id="next">Next</button>
+            ><button id="next">Next</button
+            ><button id="collection" aria-pressed="false">Playground</button>
           </div>
         </div>
         <button class="gallery" aria-label="Open project"></button>
@@ -164,6 +171,16 @@
           <small></small>
           <h2 id="dialog-title"></h2>
           <p></p>
+          <p id="more" hidden></p>
+          <dl hidden></dl>
+          <a
+            id="repo"
+            class="extra"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+            >View on GitHub ↗</a
+          >
           <div class="demo" hidden></div>
           <a id="email"></a>
         </div>
