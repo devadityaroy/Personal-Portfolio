@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ff5d1c" />
+    <meta
+      name="description"
+      content="Devaditya Roy, a software engineer with a soft spot for design. An interactive collection of experiments in software, sound and motion."
+    />
+    <title>Devaditya Roy — Creative Developer</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="top" aria-label="Introduction">
+        <header>
+          <a class="mark" href="#top" aria-label="Devaditya Roy home">dr.</a>
+          <nav aria-label="Main navigation">
+            <a href="#work">Work</a><a href="#about">About</a
+            ><a href="#contact">Contact</a>
+            <button id="sound" aria-pressed="false">
+              <span class="bars" aria-hidden="true"
+                ><i></i><i></i><i></i><i></i><i></i></span
+              ><span>Sound off</span>
+            </button>
+          </nav>
+        </header>
+        <div class="intro">
+          <h1><span>Creative</span> <span>Developer.</span></h1>
+          <p id="bio"></p>
+        </div>
+        <div class="stage" id="hero-stage">
+          <div class="shadow"></div>
+          <img
+            class="poster"
+            alt="Smiling vintage computer with a coiled keyboard cable"
+            src="/art/computer.webp"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="base">
+          <a href="#work" class="explore"><i></i>Scroll to explore</a>
+          <span class="hint"
+            ><svg
+              viewBox="0 0 28 28"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 15V6a2 2 0 0 1 4 0v6-9a2 2 0 0 1 4 0v9-7a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v8a9 9 0 0 1-9 9h-1c-3.5 0-5.4-1.7-7.2-4L2 15.5C.5 13.3 3.5 11.4 5.2 13L8 15.5Z"
+              /></svg
+            >Drag to rotate</span
+          >
+        </div>
+      </section>
+      <section
+        id="work"
+        aria-labelledby="work-title"
+        aria-roledescription="carousel"
+      >
+        <div class="work-head">
+          <h2 id="work-title">Selected work</h2>
+          <span id="count"></span>
+        </div>
+        <button class="gallery" aria-label="Open project"></button>
+        <div class="work-foot">
+          <button id="project" aria-live="polite">
+            <strong></strong><span></span>
+          </button>
+          <div class="controls">
+            <button id="prev">Prev</button><button id="next">Next</button>
+          </div>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <div class="stage" id="about-stage">
+          <div class="shadow"></div>
+          <img class="poster" loading="lazy" src="/art/computer.webp" alt="" />
+        </div>
+        <div class="about-copy">
+          <h2 id="about-title">About me</h2>
+          <p id="statement"></p>
+          <p id="interests"></p>
+          <button id="contact">Say hello</button>
+        </div>
+        <footer>
+          <a class="mark" href="#top" aria-label="Home">dr.</a
+          ><span id="copyright"></span><a href="#top">Back to top</a>
+        </footer>
+      </section>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="close" aria-label="Close dialog">Close</button>
+        <img id="cover" alt="" />
+        <div class="detail">
+          <small></small>
+          <h2 id="dialog-title"></h2>
+          <p></p>
+          <a id="email"></a>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
