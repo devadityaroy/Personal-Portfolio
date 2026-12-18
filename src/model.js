@@ -130,6 +130,63 @@ function crt(parent) {
         ctx.font = 'bold 310px monospace'
         ctx.textAlign = 'center'
         ctx.fillText(expression, 0, 102)
+      } else if (
+        ['love', 'dizzy', 'sleep', 'surprise', 'happy'].includes(expression)
+      ) {
+        const eyes = {
+          love: [
+            '0110110',
+            '1111111',
+            '1111111',
+            '0111110',
+            '0011100',
+            '0001000',
+          ],
+          dizzy: [
+            '0111110',
+            '1100011',
+            '1001001',
+            '1011101',
+            '1010001',
+            '1001110',
+            '0100000',
+          ],
+          sleep: ['1100011', '0111110'],
+          surprise: ['01110', '11011', '11011', '11011', '01110'],
+          happy: ['0011100', '0110110', '1100011'],
+        }
+        const grid = (rows, cx, cy, scale) => {
+          rows.forEach((row, j) =>
+            [...row].forEach((bit, i) => {
+              if (bit === '1')
+                pixel(
+                  cx + (i - row.length / 2) * scale,
+                  cy + (j - rows.length / 2) * scale,
+                  scale + 0.02,
+                  scale + 0.02,
+                )
+            }),
+          )
+        }
+        if (expression === 'love') {
+          ctx.fillStyle = '#ff9987'
+          ctx.shadowColor = '#ff3917'
+        }
+        for (const x of [-3.25, 3.25]) grid(eyes[expression], x, -1.9, 0.59)
+        if (expression === 'sleep') {
+          pixel(-1, 1.4, 2, 0.55)
+          grid(['11111', '00010', '00100', '01000', '11111'], 5.7, -4.2, 0.43)
+        } else if (expression === 'dizzy')
+          grid(['011000110', '100101001', '000010000'], 0, 2.25, 0.63)
+        else if (expression === 'surprise')
+          grid(['01110', '10001', '10001', '01110'], 0, 2.2, 0.67)
+        else {
+          grid(['100000001', '011000110', '000111000'], 0, 2.2, 0.76)
+          pixel(-5.1, 0.65, 1.4, 0.44)
+          pixel(3.7, 0.65, 1.4, 0.44)
+        }
+        ctx.fillStyle = '#ffae51'
+        ctx.shadowColor = '#ff5411'
       } else if (expression === 'heart') {
         const rows = [
           '01100110',
@@ -437,3 +494,5 @@ export function makeComputer() {
   cable(accessories, monitor, board)
   return { root, monitor, paint, accessories, keys }
 }
+
+export { box, mesh, disc, put, plastic, texture, decal, loft, molded }

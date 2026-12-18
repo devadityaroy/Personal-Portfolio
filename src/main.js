@@ -1,4 +1,5 @@
-import { profile, projects } from './content.js'
+import { demo } from './demos.js'
+import { profile, projects, experience, education } from './content.js'
 
 const $ = (selector) => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -109,7 +110,13 @@ gallery.addEventListener('touchend', (e) => {
     slide(delta > 0 ? -1 : 1)
   }
 })
+let stopDemo
+dialog.addEventListener('close', () => {
+  stopDemo?.()
+  $('.demo').replaceChildren()
+})
 function openDetails(project) {
+  stopDemo = demo($('.demo'), project?.demo, reduced)
   const contact = !project
   $('#cover').hidden = contact
   if (project) {
@@ -133,11 +140,7 @@ function openDetails(project) {
   chime([523, 659, 784])
 }
 gallery.onclick = $('#project').onclick = () => openDetails(projects[current])
-$('#contact').onclick = () => openDetails()
-$('a[href="#contact"]').onclick = (e) => {
-  e.preventDefault()
-  openDetails()
-}
+$('#hello').onclick = () => openDetails()
 $('.close').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
@@ -160,9 +163,73 @@ const reveal = new IntersectionObserver(
   { threshold: 0.14 },
 )
 for (const el of document.querySelectorAll(
-  '.work-head,.work-foot,.about-copy>*',
+  '.work-head,.work-foot,.about-copy>*,.chapter-copy>*',
 ))
   reveal.observe(el)
+
+const menu = $('#menu')
+function toggleMenu(show) {
+  menu.setAttribute('aria-expanded', String(show))
+  menu.textContent = show ? 'Close' : 'Menu'
+}
+menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('click', (e) => {
+  if (e.target !== menu) toggleMenu(false)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false)
+    menu.focus()
+  }
+})
+function element(tag, text, parent) {
+  const el = document.createElement(tag)
+  if (text) el.textContent = text
+  parent.append(el)
+  return el
+}
+for (const [i, item] of experience.entries()) {
+  const row = element('article', '', $('#roles'))
+  const heading = element('h3', '', row)
+  const toggle = element('button', item.title, heading)
+  const expand = element('div', '', row)
+  const details = element('div', '', expand)
+  element('p', item.description, details)
+  element('small', item.meta, details)
+  expand.id = 'role-' + i
+  toggle.setAttribute('aria-controls', expand.id)
+  toggle.setAttribute('aria-expanded', String(i === 0))
+  expand.inert = i !== 0
+  toggle.onclick = () => {
+    const opening = toggle.getAttribute('aria-expanded') === 'false'
+    for (const btn of $('#roles').querySelectorAll('button')) {
+      const open = btn === toggle && opening
+      btn.setAttribute('aria-expanded', String(open))
+      document.getElementById(btn.getAttribute('aria-controls')).inert = !open
+    }
+    $('#switch').click()
+  }
+}
+for (const item of education) {
+  const row = element('article', '', $('#studies'))
+  element('small', item.meta, row)
+  element('h3', item.title, row)
+  element('p', item.description, row)
+}
+$('#flip').onclick = () => $('#disk').click()
+$('#phone').onclick = () => {
+  chime([784, 988, 784, 988, 784, 988], 0.18)
+  setTimeout(() => {
+    if (!dialog.open) openDetails()
+  }, 640)
+}
+import('./objects.js')
+  .then(({ mountObjects }) => mountObjects(reduced, chime))
+  .catch(() => {
+    $('#flip').hidden = true
+    for (const button of document.querySelectorAll('.object:not(#phone)'))
+      button.disabled = true
+  })
 
 import('./scene.js')
   .then(({ mount }) => mount(reduced, chime))

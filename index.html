@@ -18,8 +18,14 @@
         <header>
           <a class="mark" href="#top" aria-label="Devaditya Roy home">dr.</a>
           <nav aria-label="Main navigation">
-            <a href="#work">Work</a><a href="#about">About</a
-            ><a href="#contact">Contact</a>
+            <button id="menu" aria-controls="links" aria-expanded="false">
+              Menu
+            </button>
+            <div id="links">
+              <a href="#about">About</a><a href="#experience">Experience</a
+              ><a href="#education">Education</a><a href="#work">Projects</a
+              ><a href="#contact">Contact</a>
+            </div>
             <button id="sound" aria-pressed="false">
               <span class="bars" aria-hidden="true"
                 ><i></i><i></i><i></i><i></i><i></i></span
@@ -41,7 +47,7 @@
           />
         </div>
         <div class="base">
-          <a href="#work" class="explore"><i></i>Scroll to explore</a>
+          <a href="#about" class="explore"><i></i>Scroll to explore</a>
           <span class="hint"
             ><svg
               viewBox="0 0 28 28"
@@ -55,8 +61,60 @@
               <path
                 d="M8 15V6a2 2 0 0 1 4 0v6-9a2 2 0 0 1 4 0v9-7a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v8a9 9 0 0 1-9 9h-1c-3.5 0-5.4-1.7-7.2-4L2 15.5C.5 13.3 3.5 11.4 5.2 13L8 15.5Z"
               /></svg
-            >Drag to rotate</span
+            ><span id="hint-text">Drag to rotate · Pet me</span></span
           >
+        </div>
+      </section>
+
+      <section class="chapter" id="about" aria-labelledby="about-title">
+        <button
+          type="button"
+          class="object"
+          id="disk"
+          aria-label="Flip the floppy disk"
+        >
+          <span class="shadow"></span
+          ><img src="/art/disk.webp" alt="" class="poster" loading="lazy" />
+        </button>
+        <div class="about-copy">
+          <h2 id="about-title">About me</h2>
+          <p id="statement"></p>
+          <p id="interests"></p>
+          <button id="flip">Flip disk</button>
+        </div>
+      </section>
+      <section
+        class="chapter"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="chapter-copy">
+          <h2 id="experience-title">Experience</h2>
+          <div id="roles"></div>
+        </div>
+        <button
+          type="button"
+          class="object"
+          id="switch"
+          aria-label="Press the mechanical switch"
+        >
+          <span class="shadow"></span
+          ><img src="/art/switch.webp" alt="" class="poster" loading="lazy" />
+        </button>
+      </section>
+      <section class="chapter" id="education" aria-labelledby="education-title">
+        <button
+          type="button"
+          class="object"
+          id="books"
+          aria-label="Fan out or stack the books"
+        >
+          <span class="shadow"></span
+          ><img src="/art/books.webp" alt="" class="poster" loading="lazy" />
+        </button>
+        <div class="chapter-copy">
+          <h2 id="education-title">Education</h2>
+          <div id="studies"></div>
         </div>
       </section>
       <section
@@ -65,7 +123,7 @@
         aria-roledescription="carousel"
       >
         <div class="work-head">
-          <h2 id="work-title">Selected work</h2>
+          <h2 id="work-title">Projects</h2>
           <span id="count"></span>
         </div>
         <button class="gallery" aria-label="Open project"></button>
@@ -78,17 +136,21 @@
           </div>
         </div>
       </section>
-      <section id="about" aria-labelledby="about-title">
-        <div class="stage" id="about-stage">
-          <div class="shadow"></div>
-          <img class="poster" loading="lazy" src="/art/computer.webp" alt="" />
+
+      <section class="chapter" id="contact" aria-labelledby="contact-title">
+        <div class="chapter-copy">
+          <h2 id="contact-title">Let’s talk.</h2>
+          <button id="hello">Say hello</button>
         </div>
-        <div class="about-copy">
-          <h2 id="about-title">About me</h2>
-          <p id="statement"></p>
-          <p id="interests"></p>
-          <button id="contact">Say hello</button>
-        </div>
+        <button
+          type="button"
+          class="object"
+          id="phone"
+          aria-label="Ring the telephone"
+        >
+          <span class="shadow"></span
+          ><img src="/art/phone.webp" alt="" class="poster" loading="lazy" />
+        </button>
         <footer>
           <a class="mark" href="#top" aria-label="Home">dr.</a
           ><span id="copyright"></span><a href="#top">Back to top</a>
@@ -103,6 +165,7 @@
           <small></small>
           <h2 id="dialog-title"></h2>
           <p></p>
+          <div class="demo" hidden></div>
           <a id="email"></a>
         </div>
       </div>

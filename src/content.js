@@ -12,26 +12,65 @@ export const profile = {
 export const projects = [
   {
     title: 'Forma',
+    demo: 'notes',
     category: 'Interactive audio',
     image: '/art/forma.webp',
     alt: 'A cream synthesizer with orange keys and glowing sequencer lights',
     description:
-      'What would a browser instrument feel like under your fingertips? Forma pairs a row of piano keys with a step sequencer. Each light marks a beat, so you can see the rhythm before you hear it.',
+      'What would a browser instrument feel like under your fingertips? Play a few notes, then start the loop and improvise over it.',
   },
   {
     title: 'Relay',
+    demo: 'tape',
     category: 'Product design',
     image: '/art/relay.webp',
     alt: 'A blue metal cassette player with a silver volume dial',
     description:
-      'A music player built around the ritual of turning a tape over. Two reels track the position of a song, and a mechanical switch flips the playlist from side A to side B.',
+      'A music player built around the ritual of turning a tape over. Play the loop, then flip to side B to hear a second melody over the same beat.',
   },
   {
     title: 'Luma',
+    demo: 'lights',
     category: 'Creative coding',
     image: '/art/luma.webp',
     alt: 'An undulating installation of luminous orange and ivory glass tubes',
     description:
-      'A study of how a single wave becomes a landscape. Each tube follows its neighbor with a slight delay, turning a simple change in brightness into a rolling field of light.',
+      'Each tube follows its neighbor with a slight delay. Move the slider to change how many waves of light travel across the room.',
+  },
+]
+
+// Sample entries only. Change the meta fields to your organization and dates.
+export const experience = [
+  {
+    title: 'Software engineering',
+    description:
+      'Making complex interfaces feel quick, from the first request to the last click.',
+    meta: 'Sample role · Frontend engineer',
+  },
+  {
+    title: 'Interface design',
+    description:
+      'Prototyping interactions and turning repeated patterns into a shared design system.',
+    meta: 'Sample role · Design engineer',
+  },
+  {
+    title: 'Creative coding',
+    description:
+      'Combining 3D graphics, sound and small surprises in the browser.',
+    meta: 'Sample role · Creative developer',
+  },
+]
+export const education = [
+  {
+    meta: 'Sample degree',
+    title: 'Computer Science',
+    description:
+      'Algorithms, data structures and the systems that make software work.',
+  },
+  {
+    meta: 'Sample independent study',
+    title: 'Design & Motion',
+    description:
+      'Type, timing and the physics of movement in digital interfaces.',
   },
 ]
