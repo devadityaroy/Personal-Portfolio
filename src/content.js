@@ -4,8 +4,8 @@ export const profile = {
   bio: 'I’m Devaditya Roy, a software engineer with a soft spot for design.',
   statement: 'I’m Devaditya. I write software and design the way it feels.',
   interests:
-    'I build Salesforce tools at TCS and spend my free time behind a camera. Framing a photo and designing an interface start with the same question for me. What should you notice first?',
-  email: 'devaditya3578@gmail.com',
+    'I build productivity tools at and spend my free time behind a camera. Framing a photo and designing an interface start with the same question for me. What should you notice first?',
+  email: 'devadityar9@gmail.com',
   github: 'https://github.com/devadityaroy',
 }
 
@@ -85,15 +85,15 @@ export const playground = [
 
 export const role = {
   company: 'Tata Consultancy Services',
-  title: 'Systems Engineer (Salesforce Developer)',
+  title: 'Systems Engineer (System Engineer / Salesforce Associate)',
   dates: 'Jan 2026 – Present',
   location: 'Coimbatore, Tamil Nadu, India',
 }
 export const experience = [
   {
-    title: 'Production support',
+    title: 'Production',
     description:
-      'I triage Salesforce CRM tickets by severity for an enterprise retail client, keep stakeholders updated and resolve issues within the agreed service levels.',
+      'I triage Salesforce CRM incidents by severity for an enterprise retail client, keep stakeholders updated and resolve issues within the agreed service levels.',
   },
   {
     title: 'Root cause analysis',
@@ -136,7 +136,7 @@ export const lists = {
     items: [
       [
         'Languages',
-        'Python, JavaScript, TypeScript, Kotlin, SQL, HTML and CSS',
+        'JAVA, Python, JavaScript, TypeScript, Kotlin, HTML and CSS',
       ],
       [
         'Frameworks and libraries',
