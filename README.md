@@ -4,7 +4,7 @@
 
 An awardstyle personal portfolio where retro objects meet motion, code, and a strong editorial identity. Built as a single page experience with a live Three.js scene, interactive project gallery, synthesized interface sounds, keyboard controls, and lightweight fallbacks.
 
-**Live site:** Coming soon · **Portfolio owner:** [Devaditya Roy](https://github.com/devadityaroy)
+**Live site:** · **Portfolio owner:** [Devaditya Roy](https://personal-portfolio-five-lyart-10.vercel.app/)
 
 ## Highlights
 
